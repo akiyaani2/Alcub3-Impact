@@ -1,0 +1,3660 @@
+{
+  "toolkit": "BasinKit",
+  "audit": "live_connector_audit",
+  "generated_at": "2026-12-03T04:54:54+00:00",
+  "timeout_s": 60.0,
+  "python_version": "3.12.15",
+  "httpx_version": "0.28.1",
+  "json_file": "live-connector-audit-2026-12-03.json",
+  "locations": 10,
+  "summary": {
+    "census_county_lookup": {
+      "locations": 10,
+      "read": 10,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 0.35,
+      "max_latency_s": 0.644,
+      "total_bytes": 14344,
+      "min_staleness_days": null,
+      "max_staleness_days": null,
+      "failure_reasons": []
+    },
+    "usgs_wqp_stations": {
+      "locations": 10,
+      "read": 10,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 0.868,
+      "max_latency_s": 1.656,
+      "total_bytes": 14218055,
+      "min_staleness_days": null,
+      "max_staleness_days": null,
+      "failure_reasons": []
+    },
+    "usgs_wqp_results": {
+      "locations": 10,
+      "read": 10,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 1.223,
+      "max_latency_s": 27.298,
+      "total_bytes": 1607738,
+      "min_staleness_days": 105.21,
+      "max_staleness_days": 720.21,
+      "failure_reasons": []
+    },
+    "epa_echo_violations": {
+      "locations": 10,
+      "read": 10,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 0.407,
+      "max_latency_s": 0.814,
+      "total_bytes": 204160,
+      "min_staleness_days": null,
+      "max_staleness_days": null,
+      "failure_reasons": []
+    },
+    "usdm_drought": {
+      "locations": 10,
+      "read": 10,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 0.33,
+      "max_latency_s": 0.404,
+      "total_bytes": 7312,
+      "min_staleness_days": 9.2,
+      "max_staleness_days": 9.21,
+      "failure_reasons": []
+    },
+    "noaa_nwps_gauges": {
+      "locations": 10,
+      "read": 10,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 0.25,
+      "max_latency_s": 1.39,
+      "total_bytes": 747369,
+      "min_staleness_days": null,
+      "max_staleness_days": null,
+      "failure_reasons": []
+    },
+    "noaa_nwps_gauge_status": {
+      "locations": 10,
+      "read": 9,
+      "failed": 1,
+      "not_called": 0,
+      "median_latency_s": 0.417,
+      "max_latency_s": 0.545,
+      "total_bytes": 547669,
+      "min_staleness_days": 0.02,
+      "max_staleness_days": 0.05,
+      "failure_reasons": [
+        "0 of 21 nearby gauges report a flood category (not_defined: 16, obs_not_current: 5)"
+      ]
+    }
+  },
+  "invariant_violations": [],
+  "results": [
+    {
+      "id": "phoenix-az",
+      "name": "Phoenix, Arizona",
+      "lat": 33.4484,
+      "lon": -112.074,
+      "started_at": "2026-12-03T04:54:54+00:00",
+      "elapsed_s": 3.836,
+      "components": {
+        "quality": {
+          "outcome": "scored",
+          "score_input": 10,
+          "label": "poor",
+          "reasons": []
+        },
+        "drought": {
+          "outcome": "scored",
+          "score_input": 2,
+          "label": "D1",
+          "reasons": []
+        },
+        "flood": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "normal",
+          "reasons": []
+        },
+        "composite": {
+          "outcome": "scored",
+          "score_input": 48,
+          "label": "D",
+          "reasons": []
+        }
+      },
+      "sources": {
+        "census_county_lookup": {
+          "source": "census_county_lookup",
+          "component": "quality, drought",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.341,
+          "bytes": 1440,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": [
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "04013",
+                "name": "Maricopa County",
+                "state_fips": "04"
+              }
+            },
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "04013",
+                "name": "Maricopa County",
+                "state_fips": "04"
+              }
+            }
+          ]
+        },
+        "usgs_wqp_stations": {
+          "source": "usgs_wqp_stations",
+          "component": "quality",
+          "feeds_score": false,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 1.656,
+          "bytes": 3327016,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 5631,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 5631,
+            "newest_observation": null
+          }
+        },
+        "usgs_wqp_results": {
+          "source": "usgs_wqp_results",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.251,
+          "bytes": 499572,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 1100,
+          "newest_observation": "2026-06-03",
+          "staleness_days": 183.2,
+          "details": {
+            "records": 1100,
+            "newest_observation": "2026-06-03",
+            "oldest_observation": "2024-02-26",
+            "requested_since": "01-01-2024"
+          }
+        },
+        "epa_echo_violations": {
+          "source": "epa_echo_violations",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.505,
+          "bytes": 38755,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 100,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 100,
+            "newest_observation": null,
+            "county_fips": "04013",
+            "county_name": "Maricopa County",
+            "system_scope": "active community water systems (CWS) serving the county",
+            "systems_checked": 100,
+            "systems_with_current_violation": 23,
+            "echo_version": "SDWA v2020-02-05 1500"
+          }
+        },
+        "usdm_drought": {
+          "source": "usdm_drought",
+          "component": "drought",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.404,
+          "bytes": 733,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3,
+          "newest_observation": "2026-11-24",
+          "staleness_days": 9.2,
+          "details": {
+            "records": 3,
+            "newest_observation": "2026-11-24",
+            "county_fips": "04013",
+            "county_name": "Maricopa County"
+          }
+        },
+        "noaa_nwps_gauges": {
+          "source": "noaa_nwps_gauges",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.201,
+          "bytes": 19341,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 17,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 17,
+            "newest_observation": null,
+            "listed_in_bounding_box": 19,
+            "radius_miles": 50.0
+          }
+        },
+        "noaa_nwps_gauge_status": {
+          "source": "noaa_nwps_gauge_status",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 5,
+          "http_statuses": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.417,
+          "bytes": 30855,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 5,
+          "newest_observation": "2026-12-03T04:30:00Z",
+          "staleness_days": 0.02,
+          "details": {
+            "records": 5,
+            "newest_observation": "2026-12-03T04:30:00Z",
+            "oldest_observation": "2026-12-03T01:00:00Z"
+          }
+        }
+      },
+      "observed": {
+        "county": {
+          "fips": "04013",
+          "name": "Maricopa County",
+          "state_fips": "04"
+        },
+        "monitoring_stations": 5631,
+        "systems_checked": 100,
+        "systems_with_current_violation": 23,
+        "results_screened": 1100,
+        "results_exceeding_screening_threshold": 274,
+        "pfas_risk": "elevated",
+        "drought_map_date": "2026-11-24",
+        "drought_area_percent": {
+          "none": 22.62,
+          "d0": 77.38,
+          "d1": 40.14,
+          "d2": 0.0,
+          "d3": 0.0,
+          "d4": 0.0
+        },
+        "nearby_gauges": 17,
+        "gauges_polled": 5,
+        "gauges_readable": 5,
+        "gauge_failures": []
+      },
+      "requests": [
+        {
+          "client": "quality",
+          "source": "usgs_wqp_stations",
+          "url": "https://www.waterqualitydata.us/data/Station/search?lat=33.4484&long=-112.074&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+          "http_status": 200,
+          "latency_s": 1.656,
+          "bytes": 3327016,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-112.074&y=33.4484&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.176,
+          "bytes": 720,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=04013&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+          "http_status": 200,
+          "latency_s": 0.221,
+          "bytes": 252,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=652&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+          "http_status": 200,
+          "latency_s": 0.284,
+          "bytes": 38503,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "usgs_wqp_results",
+          "url": "https://www.waterqualitydata.us/data/Result/search?lat=33.4484&long=-112.074&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+          "http_status": 200,
+          "latency_s": 0.251,
+          "bytes": 499572,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-112.074&y=33.4484&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.165,
+          "bytes": 720,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "usdm_drought",
+          "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=04013&startdate=11%2F12%2F2026&enddate=12%2F3%2F2026&statisticsType=1",
+          "http_status": 200,
+          "latency_s": 0.404,
+          "bytes": 733,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauges",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-112.94247&bbox.ymin=32.72376&bbox.xmax=-111.20553&bbox.ymax=34.17304&srid=EPSG_4326",
+          "http_status": 200,
+          "latency_s": 0.201,
+          "bytes": 19341,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/SFFA3",
+          "http_status": 200,
+          "latency_s": 0.079,
+          "bytes": 6194,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/SLPA3",
+          "http_status": 200,
+          "latency_s": 0.084,
+          "bytes": 9558,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/GRMA3",
+          "http_status": 200,
+          "latency_s": 0.091,
+          "bytes": 7101,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/RPWA3",
+          "http_status": 200,
+          "latency_s": 0.074,
+          "bytes": 3837,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/WKWA3",
+          "http_status": 200,
+          "latency_s": 0.089,
+          "bytes": 4165,
+          "transport_error": null
+        }
+      ],
+      "invariant_violations": []
+    },
+    {
+      "id": "tucson-az",
+      "name": "Tucson, Arizona",
+      "lat": 32.2226,
+      "lon": -110.9747,
+      "started_at": "2026-12-03T04:54:59+00:00",
+      "elapsed_s": 2.668,
+      "components": {
+        "quality": {
+          "outcome": "scored",
+          "score_input": 10,
+          "label": "poor",
+          "reasons": []
+        },
+        "drought": {
+          "outcome": "scored",
+          "score_input": 3,
+          "label": "D2",
+          "reasons": []
+        },
+        "flood": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "normal",
+          "reasons": []
+        },
+        "composite": {
+          "outcome": "scored",
+          "score_input": 42,
+          "label": "D",
+          "reasons": []
+        }
+      },
+      "sources": {
+        "census_county_lookup": {
+          "source": "census_county_lookup",
+          "component": "quality, drought",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.358,
+          "bytes": 1424,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": [
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "04019",
+                "name": "Pima County",
+                "state_fips": "04"
+              }
+            },
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "04019",
+                "name": "Pima County",
+                "state_fips": "04"
+              }
+            }
+          ]
+        },
+        "usgs_wqp_stations": {
+          "source": "usgs_wqp_stations",
+          "component": "quality",
+          "feeds_score": false,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.795,
+          "bytes": 1253732,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2118,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 2118,
+            "newest_observation": null
+          }
+        },
+        "usgs_wqp_results": {
+          "source": "usgs_wqp_results",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.139,
+          "bytes": 258853,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 558,
+          "newest_observation": "2026-08-17",
+          "staleness_days": 108.2,
+          "details": {
+            "records": 558,
+            "newest_observation": "2026-08-17",
+            "oldest_observation": "2024-02-27",
+            "requested_since": "01-01-2024"
+          }
+        },
+        "epa_echo_violations": {
+          "source": "epa_echo_violations",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.429,
+          "bytes": 54222,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 142,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 142,
+            "newest_observation": null,
+            "county_fips": "04019",
+            "county_name": "Pima County",
+            "system_scope": "active community water systems (CWS) serving the county",
+            "systems_checked": 142,
+            "systems_with_current_violation": 41,
+            "echo_version": "SDWA v2020-02-05 1500"
+          }
+        },
+        "usdm_drought": {
+          "source": "usdm_drought",
+          "component": "drought",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.318,
+          "bytes": 724,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3,
+          "newest_observation": "2026-11-24",
+          "staleness_days": 9.2,
+          "details": {
+            "records": 3,
+            "newest_observation": "2026-11-24",
+            "county_fips": "04019",
+            "county_name": "Pima County"
+          }
+        },
+        "noaa_nwps_gauges": {
+          "source": "noaa_nwps_gauges",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.203,
+          "bytes": 22348,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 18,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 18,
+            "newest_observation": null,
+            "listed_in_bounding_box": 22,
+            "radius_miles": 50.0
+          }
+        },
+        "noaa_nwps_gauge_status": {
+          "source": "noaa_nwps_gauge_status",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 5,
+          "http_statuses": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.376,
+          "bytes": 55594,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 5,
+          "newest_observation": "2026-12-03T04:00:00Z",
+          "staleness_days": 0.04,
+          "details": {
+            "records": 5,
+            "newest_observation": "2026-12-03T04:00:00Z",
+            "oldest_observation": "2026-12-03T03:30:00Z"
+          }
+        }
+      },
+      "observed": {
+        "county": {
+          "fips": "04019",
+          "name": "Pima County",
+          "state_fips": "04"
+        },
+        "monitoring_stations": 2118,
+        "systems_checked": 142,
+        "systems_with_current_violation": 41,
+        "results_screened": 558,
+        "results_exceeding_screening_threshold": 131,
+        "pfas_risk": "elevated",
+        "drought_map_date": "2026-11-24",
+        "drought_area_percent": {
+          "none": 52.56,
+          "d0": 47.44,
+          "d1": 39.67,
+          "d2": 21.61,
+          "d3": 0.0,
+          "d4": 0.0
+        },
+        "nearby_gauges": 18,
+        "gauges_polled": 5,
+        "gauges_readable": 5,
+        "gauge_failures": []
+      },
+      "requests": [
+        {
+          "client": "quality",
+          "source": "usgs_wqp_stations",
+          "url": "https://www.waterqualitydata.us/data/Station/search?lat=32.2226&long=-110.9747&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+          "http_status": 200,
+          "latency_s": 0.795,
+          "bytes": 1253732,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-110.9747&y=32.2226&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.165,
+          "bytes": 712,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=04019&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+          "http_status": 200,
+          "latency_s": 0.201,
+          "bytes": 252,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=661&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+          "http_status": 200,
+          "latency_s": 0.228,
+          "bytes": 53970,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "usgs_wqp_results",
+          "url": "https://www.waterqualitydata.us/data/Result/search?lat=32.2226&long=-110.9747&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+          "http_status": 200,
+          "latency_s": 0.139,
+          "bytes": 258853,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-110.9747&y=32.2226&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.193,
+          "bytes": 712,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "usdm_drought",
+          "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=04019&startdate=11%2F12%2F2026&enddate=12%2F3%2F2026&statisticsType=1",
+          "http_status": 200,
+          "latency_s": 0.318,
+          "bytes": 724,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauges",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-111.83126&bbox.ymin=31.49796&bbox.xmax=-110.11814&bbox.ymax=32.94724&srid=EPSG_4326",
+          "http_status": 200,
+          "latency_s": 0.203,
+          "bytes": 22348,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/TSCA3",
+          "http_status": 200,
+          "latency_s": 0.099,
+          "bytes": 9955,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/RILA3",
+          "http_status": 200,
+          "latency_s": 0.027,
+          "bytes": 12745,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/RICA3",
+          "http_status": 200,
+          "latency_s": 0.072,
+          "bytes": 8117,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/TVCA3",
+          "http_status": 200,
+          "latency_s": 0.069,
+          "bytes": 14528,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/PWBA3",
+          "http_status": 200,
+          "latency_s": 0.109,
+          "bytes": 10249,
+          "transport_error": null
+        }
+      ],
+      "invariant_violations": []
+    },
+    {
+      "id": "flint-mi",
+      "name": "Flint, Michigan",
+      "lat": 43.0125,
+      "lon": -83.6875,
+      "started_at": "2026-12-03T04:55:03+00:00",
+      "elapsed_s": 2.82,
+      "components": {
+        "quality": {
+          "outcome": "scored",
+          "score_input": 10,
+          "label": "poor",
+          "reasons": []
+        },
+        "drought": {
+          "outcome": "scored",
+          "score_input": 2,
+          "label": "D1",
+          "reasons": []
+        },
+        "flood": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "normal",
+          "reasons": []
+        },
+        "composite": {
+          "outcome": "scored",
+          "score_input": 48,
+          "label": "D",
+          "reasons": []
+        }
+      },
+      "sources": {
+        "census_county_lookup": {
+          "source": "census_county_lookup",
+          "component": "quality, drought",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.34,
+          "bytes": 1428,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": [
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "26049",
+                "name": "Genesee County",
+                "state_fips": "26"
+              }
+            },
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "26049",
+                "name": "Genesee County",
+                "state_fips": "26"
+              }
+            }
+          ]
+        },
+        "usgs_wqp_stations": {
+          "source": "usgs_wqp_stations",
+          "component": "quality",
+          "feeds_score": false,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.51,
+          "bytes": 621750,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 964,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 964,
+            "newest_observation": null
+          }
+        },
+        "usgs_wqp_results": {
+          "source": "usgs_wqp_results",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.045,
+          "bytes": 1754,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 0,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 0,
+            "newest_observation": null,
+            "oldest_observation": null,
+            "requested_since": "01-01-2024"
+          }
+        },
+        "epa_echo_violations": {
+          "source": "epa_echo_violations",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.814,
+          "bytes": 17491,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 45,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 45,
+            "newest_observation": null,
+            "county_fips": "26049",
+            "county_name": "Genesee County",
+            "system_scope": "active community water systems (CWS) serving the county",
+            "systems_checked": 45,
+            "systems_with_current_violation": 11,
+            "echo_version": "SDWA v2020-02-05 1500"
+          }
+        },
+        "usdm_drought": {
+          "source": "usdm_drought",
+          "component": "drought",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.355,
+          "bytes": 731,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3,
+          "newest_observation": "2026-11-24",
+          "staleness_days": 9.2,
+          "details": {
+            "records": 3,
+            "newest_observation": "2026-11-24",
+            "county_fips": "26049",
+            "county_name": "Genesee County"
+          }
+        },
+        "noaa_nwps_gauges": {
+          "source": "noaa_nwps_gauges",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.307,
+          "bytes": 47888,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 34,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 34,
+            "newest_observation": null,
+            "listed_in_bounding_box": 47,
+            "radius_miles": 50.0
+          }
+        },
+        "noaa_nwps_gauge_status": {
+          "source": "noaa_nwps_gauge_status",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 5,
+          "http_statuses": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.427,
+          "bytes": 124478,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 5,
+          "newest_observation": "2026-12-03T04:15:00Z",
+          "staleness_days": 0.03,
+          "details": {
+            "records": 5,
+            "newest_observation": "2026-12-03T04:15:00Z",
+            "oldest_observation": "2026-12-03T03:45:00Z"
+          }
+        }
+      },
+      "observed": {
+        "county": {
+          "fips": "26049",
+          "name": "Genesee County",
+          "state_fips": "26"
+        },
+        "monitoring_stations": 964,
+        "systems_checked": 45,
+        "systems_with_current_violation": 11,
+        "results_screened": 0,
+        "results_exceeding_screening_threshold": 0,
+        "pfas_risk": "no_data",
+        "drought_map_date": "2026-11-24",
+        "drought_area_percent": {
+          "none": 0.0,
+          "d0": 100.0,
+          "d1": 100.0,
+          "d2": 0.0,
+          "d3": 0.0,
+          "d4": 0.0
+        },
+        "nearby_gauges": 34,
+        "gauges_polled": 5,
+        "gauges_readable": 5,
+        "gauge_failures": []
+      },
+      "requests": [
+        {
+          "client": "quality",
+          "source": "usgs_wqp_stations",
+          "url": "https://www.waterqualitydata.us/data/Station/search?lat=43.0125&long=-83.6875&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+          "http_status": 200,
+          "latency_s": 0.51,
+          "bytes": 621750,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-83.6875&y=43.0125&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.17,
+          "bytes": 714,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=26049&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+          "http_status": 200,
+          "latency_s": 0.433,
+          "bytes": 250,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=673&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+          "http_status": 200,
+          "latency_s": 0.381,
+          "bytes": 17241,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "usgs_wqp_results",
+          "url": "https://www.waterqualitydata.us/data/Result/search?lat=43.0125&long=-83.6875&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+          "http_status": 200,
+          "latency_s": 0.045,
+          "bytes": 1754,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-83.6875&y=43.0125&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.17,
+          "bytes": 714,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "usdm_drought",
+          "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=26049&startdate=11%2F12%2F2026&enddate=12%2F3%2F2026&statisticsType=1",
+          "http_status": 200,
+          "latency_s": 0.355,
+          "bytes": 731,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauges",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-84.67852&bbox.ymin=42.28786&bbox.xmax=-82.69648&bbox.ymax=43.73714&srid=EPSG_4326",
+          "http_status": 200,
+          "latency_s": 0.307,
+          "bytes": 47888,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/FTCM4",
+          "http_status": 200,
+          "latency_s": 0.087,
+          "bytes": 13482,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/FLTM4",
+          "http_status": 200,
+          "latency_s": 0.023,
+          "bytes": 23219,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/DAVM4",
+          "http_status": 200,
+          "latency_s": 0.026,
+          "bytes": 26289,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/FRNM4",
+          "http_status": 200,
+          "latency_s": 0.151,
+          "bytes": 32611,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/OWOM4",
+          "http_status": 200,
+          "latency_s": 0.14,
+          "bytes": 28877,
+          "transport_error": null
+        }
+      ],
+      "invariant_violations": []
+    },
+    {
+      "id": "jackson-ms",
+      "name": "Jackson, Mississippi",
+      "lat": 32.2988,
+      "lon": -90.1848,
+      "started_at": "2026-12-03T04:55:07+00:00",
+      "elapsed_s": 3.898,
+      "components": {
+        "quality": {
+          "outcome": "scored",
+          "score_input": 10,
+          "label": "poor",
+          "reasons": []
+        },
+        "drought": {
+          "outcome": "scored",
+          "score_input": 5,
+          "label": "D4",
+          "reasons": []
+        },
+        "flood": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "normal",
+          "reasons": []
+        },
+        "composite": {
+          "outcome": "scored",
+          "score_input": 30,
+          "label": "F",
+          "reasons": []
+        }
+      },
+      "sources": {
+        "census_county_lookup": {
+          "source": "census_county_lookup",
+          "component": "quality, drought",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.644,
+          "bytes": 1422,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": [
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "28049",
+                "name": "Hinds County",
+                "state_fips": "28"
+              }
+            },
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "28049",
+                "name": "Hinds County",
+                "state_fips": "28"
+              }
+            }
+          ]
+        },
+        "usgs_wqp_stations": {
+          "source": "usgs_wqp_stations",
+          "component": "quality",
+          "feeds_score": false,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.484,
+          "bytes": 197066,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 319,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 319,
+            "newest_observation": null
+          }
+        },
+        "usgs_wqp_results": {
+          "source": "usgs_wqp_results",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 1.286,
+          "bytes": 36404,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 70,
+          "newest_observation": "2025-10-16",
+          "staleness_days": 413.2,
+          "details": {
+            "records": 70,
+            "newest_observation": "2025-10-16",
+            "oldest_observation": "2024-01-02",
+            "requested_since": "01-01-2024"
+          }
+        },
+        "epa_echo_violations": {
+          "source": "epa_echo_violations",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.304,
+          "bytes": 7888,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 20,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 20,
+            "newest_observation": null,
+            "county_fips": "28049",
+            "county_name": "Hinds County",
+            "system_scope": "active community water systems (CWS) serving the county",
+            "systems_checked": 20,
+            "systems_with_current_violation": 6,
+            "echo_version": "SDWA v2020-02-05 1500"
+          }
+        },
+        "usdm_drought": {
+          "source": "usdm_drought",
+          "component": "drought",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.345,
+          "bytes": 736,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3,
+          "newest_observation": "2026-11-24",
+          "staleness_days": 9.2,
+          "details": {
+            "records": 3,
+            "newest_observation": "2026-11-24",
+            "county_fips": "28049",
+            "county_name": "Hinds County"
+          }
+        },
+        "noaa_nwps_gauges": {
+          "source": "noaa_nwps_gauges",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.265,
+          "bytes": 41728,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 35,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 35,
+            "newest_observation": null,
+            "listed_in_bounding_box": 41,
+            "radius_miles": 50.0
+          }
+        },
+        "noaa_nwps_gauge_status": {
+          "source": "noaa_nwps_gauge_status",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 5,
+          "http_statuses": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.545,
+          "bytes": 72807,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 5,
+          "newest_observation": "2026-12-03T04:15:00Z",
+          "staleness_days": 0.03,
+          "details": {
+            "records": 5,
+            "newest_observation": "2026-12-03T04:15:00Z",
+            "oldest_observation": "2026-12-03T03:30:00Z"
+          }
+        }
+      },
+      "observed": {
+        "county": {
+          "fips": "28049",
+          "name": "Hinds County",
+          "state_fips": "28"
+        },
+        "monitoring_stations": 319,
+        "systems_checked": 20,
+        "systems_with_current_violation": 6,
+        "results_screened": 70,
+        "results_exceeding_screening_threshold": 1,
+        "pfas_risk": "detected",
+        "drought_map_date": "2026-11-24",
+        "drought_area_percent": {
+          "none": 0.0,
+          "d0": 100.0,
+          "d1": 100.0,
+          "d2": 100.0,
+          "d3": 88.71,
+          "d4": 2.79
+        },
+        "nearby_gauges": 35,
+        "gauges_polled": 5,
+        "gauges_readable": 5,
+        "gauge_failures": []
+      },
+      "requests": [
+        {
+          "client": "quality",
+          "source": "usgs_wqp_stations",
+          "url": "https://www.waterqualitydata.us/data/Station/search?lat=32.2988&long=-90.1848&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+          "http_status": 200,
+          "latency_s": 0.484,
+          "bytes": 197066,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-90.1848&y=32.2988&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.461,
+          "bytes": 711,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=28049&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+          "http_status": 200,
+          "latency_s": 0.193,
+          "bytes": 248,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=683&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+          "http_status": 200,
+          "latency_s": 0.111,
+          "bytes": 7640,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "usgs_wqp_results",
+          "url": "https://www.waterqualitydata.us/data/Result/search?lat=32.2988&long=-90.1848&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+          "http_status": 200,
+          "latency_s": 1.286,
+          "bytes": 36404,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-90.1848&y=32.2988&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.183,
+          "bytes": 711,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "usdm_drought",
+          "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=28049&startdate=11%2F12%2F2026&enddate=12%2F3%2F2026&statisticsType=1",
+          "http_status": 200,
+          "latency_s": 0.345,
+          "bytes": 736,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauges",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-91.04208&bbox.ymin=31.57416&bbox.xmax=-89.32752&bbox.ymax=33.02344&srid=EPSG_4326",
+          "http_status": 200,
+          "latency_s": 0.265,
+          "bytes": 41728,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/TOWM6",
+          "http_status": 200,
+          "latency_s": 0.131,
+          "bytes": 6782,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/JACM6",
+          "http_status": 200,
+          "latency_s": 0.178,
+          "bytes": 40704,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/LYNM6",
+          "http_status": 200,
+          "latency_s": 0.096,
+          "bytes": 11036,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/UBCM6",
+          "http_status": 200,
+          "latency_s": 0.022,
+          "bytes": 6793,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/JCCM6",
+          "http_status": 200,
+          "latency_s": 0.118,
+          "bytes": 7492,
+          "transport_error": null
+        }
+      ],
+      "invariant_violations": []
+    },
+    {
+      "id": "new-york-ny",
+      "name": "New York, New York",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "started_at": "2026-12-03T04:55:12+00:00",
+      "elapsed_s": 10.318,
+      "components": {
+        "quality": {
+          "outcome": "scored",
+          "score_input": 10,
+          "label": "poor",
+          "reasons": []
+        },
+        "drought": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "None",
+          "reasons": []
+        },
+        "flood": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "normal",
+          "reasons": []
+        },
+        "composite": {
+          "outcome": "scored",
+          "score_input": 60,
+          "label": "C",
+          "reasons": []
+        }
+      },
+      "sources": {
+        "census_county_lookup": {
+          "source": "census_county_lookup",
+          "component": "quality, drought",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.342,
+          "bytes": 1430,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": [
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "36061",
+                "name": "New York County",
+                "state_fips": "36"
+              }
+            },
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "36061",
+                "name": "New York County",
+                "state_fips": "36"
+              }
+            }
+          ]
+        },
+        "usgs_wqp_stations": {
+          "source": "usgs_wqp_stations",
+          "component": "quality",
+          "feeds_score": false,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 1.391,
+          "bytes": 2617830,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 4223,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 4223,
+            "newest_observation": null
+          }
+        },
+        "usgs_wqp_results": {
+          "source": "usgs_wqp_results",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 6.493,
+          "bytes": 289334,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 648,
+          "newest_observation": "2026-08-20",
+          "staleness_days": 105.21,
+          "details": {
+            "records": 648,
+            "newest_observation": "2026-08-20",
+            "oldest_observation": "2024-02-06",
+            "requested_since": "01-01-2024"
+          }
+        },
+        "epa_echo_violations": {
+          "source": "epa_echo_violations",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.285,
+          "bytes": 832,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 1,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 1,
+            "newest_observation": null,
+            "county_fips": "36061",
+            "county_name": "New York County",
+            "system_scope": "active community water systems (CWS) serving the county",
+            "systems_checked": 1,
+            "systems_with_current_violation": 1,
+            "echo_version": "SDWA v2020-02-05 1500"
+          }
+        },
+        "usdm_drought": {
+          "source": "usdm_drought",
+          "component": "drought",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.323,
+          "bytes": 730,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3,
+          "newest_observation": "2026-11-24",
+          "staleness_days": 9.21,
+          "details": {
+            "records": 3,
+            "newest_observation": "2026-11-24",
+            "county_fips": "36061",
+            "county_name": "New York County"
+          }
+        },
+        "noaa_nwps_gauges": {
+          "source": "noaa_nwps_gauges",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.957,
+          "bytes": 164792,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 141,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 141,
+            "newest_observation": null,
+            "listed_in_bounding_box": 161,
+            "radius_miles": 50.0
+          }
+        },
+        "noaa_nwps_gauge_status": {
+          "source": "noaa_nwps_gauge_status",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 5,
+          "http_statuses": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.455,
+          "bytes": 39772,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 5,
+          "newest_observation": "2026-12-03T04:30:00Z",
+          "staleness_days": 0.02,
+          "details": {
+            "records": 5,
+            "newest_observation": "2026-12-03T04:30:00Z",
+            "oldest_observation": "2026-12-03T04:00:00Z"
+          }
+        }
+      },
+      "observed": {
+        "county": {
+          "fips": "36061",
+          "name": "New York County",
+          "state_fips": "36"
+        },
+        "monitoring_stations": 4223,
+        "systems_checked": 1,
+        "systems_with_current_violation": 1,
+        "results_screened": 648,
+        "results_exceeding_screening_threshold": 58,
+        "pfas_risk": "no_data",
+        "drought_map_date": "2026-11-24",
+        "drought_area_percent": {
+          "none": 100.0,
+          "d0": 0.0,
+          "d1": 0.0,
+          "d2": 0.0,
+          "d3": 0.0,
+          "d4": 0.0
+        },
+        "nearby_gauges": 141,
+        "gauges_polled": 5,
+        "gauges_readable": 5,
+        "gauge_failures": []
+      },
+      "requests": [
+        {
+          "client": "quality",
+          "source": "usgs_wqp_stations",
+          "url": "https://www.waterqualitydata.us/data/Station/search?lat=40.7128&long=-74.006&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+          "http_status": 200,
+          "latency_s": 1.391,
+          "bytes": 2617830,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-74.006&y=40.7128&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.169,
+          "bytes": 715,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=36061&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+          "http_status": 200,
+          "latency_s": 0.186,
+          "bytes": 244,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=697&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+          "http_status": 200,
+          "latency_s": 0.099,
+          "bytes": 588,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "usgs_wqp_results",
+          "url": "https://www.waterqualitydata.us/data/Result/search?lat=40.7128&long=-74.006&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+          "http_status": 200,
+          "latency_s": 6.493,
+          "bytes": 289334,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-74.006&y=40.7128&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.173,
+          "bytes": 715,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "usdm_drought",
+          "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=36061&startdate=11%2F12%2F2026&enddate=12%2F3%2F2026&statisticsType=1",
+          "http_status": 200,
+          "latency_s": 0.323,
+          "bytes": 730,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauges",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-74.96200&bbox.ymin=39.98816&bbox.xmax=-73.05000&bbox.ymax=41.43744&srid=EPSG_4326",
+          "http_status": 200,
+          "latency_s": 0.957,
+          "bytes": 164792,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/BATN6",
+          "http_status": 200,
+          "latency_s": 0.026,
+          "bytes": 14688,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/NWKN4",
+          "http_status": 200,
+          "latency_s": 0.108,
+          "bytes": 6187,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/THRN4",
+          "http_status": 200,
+          "latency_s": 0.09,
+          "bytes": 6406,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/RWYN6",
+          "http_status": 200,
+          "latency_s": 0.115,
+          "bytes": 6347,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/HACN4",
+          "http_status": 200,
+          "latency_s": 0.116,
+          "bytes": 6144,
+          "transport_error": null
+        }
+      ],
+      "invariant_violations": []
+    },
+    {
+      "id": "lake-mead-nv",
+      "name": "Lake Mead, Nevada",
+      "lat": 36.1147,
+      "lon": -114.4942,
+      "started_at": "2026-12-03T04:55:23+00:00",
+      "elapsed_s": 1.868,
+      "components": {
+        "quality": {
+          "outcome": "scored",
+          "score_input": 10,
+          "label": "poor",
+          "reasons": []
+        },
+        "drought": {
+          "outcome": "scored",
+          "score_input": 1,
+          "label": "D0",
+          "reasons": []
+        },
+        "flood": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "normal",
+          "reasons": []
+        },
+        "composite": {
+          "outcome": "scored",
+          "score_input": 54,
+          "label": "D",
+          "reasons": []
+        }
+      },
+      "sources": {
+        "census_county_lookup": {
+          "source": "census_county_lookup",
+          "component": "quality, drought",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.361,
+          "bytes": 1436,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": [
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "04015",
+                "name": "Mohave County",
+                "state_fips": "04"
+              }
+            },
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "04015",
+                "name": "Mohave County",
+                "state_fips": "04"
+              }
+            }
+          ]
+        },
+        "usgs_wqp_stations": {
+          "source": "usgs_wqp_stations",
+          "component": "quality",
+          "feeds_score": false,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.203,
+          "bytes": 331096,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 519,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 519,
+            "newest_observation": null
+          }
+        },
+        "usgs_wqp_results": {
+          "source": "usgs_wqp_results",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.079,
+          "bytes": 14202,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 18,
+          "newest_observation": "2026-03-27",
+          "staleness_days": 251.21,
+          "details": {
+            "records": 18,
+            "newest_observation": "2026-03-27",
+            "oldest_observation": "2026-03-27",
+            "requested_since": "01-01-2024"
+          }
+        },
+        "epa_echo_violations": {
+          "source": "epa_echo_violations",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.435,
+          "bytes": 23248,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 59,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 59,
+            "newest_observation": null,
+            "county_fips": "04015",
+            "county_name": "Mohave County",
+            "system_scope": "active community water systems (CWS) serving the county",
+            "systems_checked": 59,
+            "systems_with_current_violation": 19,
+            "echo_version": "SDWA v2020-02-05 1500"
+          }
+        },
+        "usdm_drought": {
+          "source": "usdm_drought",
+          "component": "drought",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.33,
+          "bytes": 723,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3,
+          "newest_observation": "2026-11-24",
+          "staleness_days": 9.21,
+          "details": {
+            "records": 3,
+            "newest_observation": "2026-11-24",
+            "county_fips": "04015",
+            "county_name": "Mohave County"
+          }
+        },
+        "noaa_nwps_gauges": {
+          "source": "noaa_nwps_gauges",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.18,
+          "bytes": 13252,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 12,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 12,
+            "newest_observation": null,
+            "listed_in_bounding_box": 13,
+            "radius_miles": 50.0
+          }
+        },
+        "noaa_nwps_gauge_status": {
+          "source": "noaa_nwps_gauge_status",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.255,
+          "bytes": 29601,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": "2026-12-03T04:25:00Z",
+          "staleness_days": 0.02,
+          "details": {
+            "records": 2,
+            "newest_observation": "2026-12-03T04:25:00Z",
+            "oldest_observation": "2026-12-03T04:15:00Z"
+          }
+        }
+      },
+      "observed": {
+        "county": {
+          "fips": "04015",
+          "name": "Mohave County",
+          "state_fips": "04"
+        },
+        "monitoring_stations": 519,
+        "systems_checked": 59,
+        "systems_with_current_violation": 19,
+        "results_screened": 18,
+        "results_exceeding_screening_threshold": 0,
+        "pfas_risk": "not_detected",
+        "drought_map_date": "2026-11-24",
+        "drought_area_percent": {
+          "none": 99.59,
+          "d0": 0.41,
+          "d1": 0.0,
+          "d2": 0.0,
+          "d3": 0.0,
+          "d4": 0.0
+        },
+        "nearby_gauges": 12,
+        "gauges_polled": 2,
+        "gauges_readable": 2,
+        "gauge_failures": []
+      },
+      "requests": [
+        {
+          "client": "quality",
+          "source": "usgs_wqp_stations",
+          "url": "https://www.waterqualitydata.us/data/Station/search?lat=36.1147&long=-114.4942&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+          "http_status": 200,
+          "latency_s": 0.203,
+          "bytes": 331096,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-114.4942&y=36.1147&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.182,
+          "bytes": 718,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=04015&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+          "http_status": 200,
+          "latency_s": 0.202,
+          "bytes": 249,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=725&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+          "http_status": 200,
+          "latency_s": 0.233,
+          "bytes": 22999,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "usgs_wqp_results",
+          "url": "https://www.waterqualitydata.us/data/Result/search?lat=36.1147&long=-114.4942&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+          "http_status": 200,
+          "latency_s": 0.079,
+          "bytes": 14202,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-114.4942&y=36.1147&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.179,
+          "bytes": 718,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "usdm_drought",
+          "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=04015&startdate=11%2F12%2F2026&enddate=12%2F3%2F2026&statisticsType=1",
+          "http_status": 200,
+          "latency_s": 0.33,
+          "bytes": 723,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauges",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-115.39121&bbox.ymin=35.39006&bbox.xmax=-113.59719&bbox.ymax=36.83934&srid=EPSG_4326",
+          "http_status": 200,
+          "latency_s": 0.18,
+          "bytes": 13252,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/MUDN2",
+          "http_status": 200,
+          "latency_s": 0.129,
+          "bytes": 19349,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/MOAN2",
+          "http_status": 200,
+          "latency_s": 0.126,
+          "bytes": 10252,
+          "transport_error": null
+        }
+      ],
+      "invariant_violations": []
+    },
+    {
+      "id": "miami-fl",
+      "name": "Miami, Florida",
+      "lat": 25.7617,
+      "lon": -80.1918,
+      "started_at": "2026-12-03T04:55:26+00:00",
+      "elapsed_s": 10.523,
+      "components": {
+        "quality": {
+          "outcome": "scored",
+          "score_input": 10,
+          "label": "poor",
+          "reasons": []
+        },
+        "drought": {
+          "outcome": "scored",
+          "score_input": 3,
+          "label": "D2",
+          "reasons": []
+        },
+        "flood": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "normal",
+          "reasons": []
+        },
+        "composite": {
+          "outcome": "scored",
+          "score_input": 42,
+          "label": "D",
+          "reasons": []
+        }
+      },
+      "sources": {
+        "census_county_lookup": {
+          "source": "census_county_lookup",
+          "component": "quality, drought",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.343,
+          "bytes": 1446,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": [
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "12086",
+                "name": "Miami-Dade County",
+                "state_fips": "12"
+              }
+            },
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "12086",
+                "name": "Miami-Dade County",
+                "state_fips": "12"
+              }
+            }
+          ]
+        },
+        "usgs_wqp_stations": {
+          "source": "usgs_wqp_stations",
+          "component": "quality",
+          "feeds_score": false,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 1.113,
+          "bytes": 1873822,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3028,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 3028,
+            "newest_observation": null
+          }
+        },
+        "usgs_wqp_results": {
+          "source": "usgs_wqp_results",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 7.76,
+          "bytes": 372059,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 709,
+          "newest_observation": "2026-07-22",
+          "staleness_days": 134.21,
+          "details": {
+            "records": 709,
+            "newest_observation": "2026-07-22",
+            "oldest_observation": "2024-01-04",
+            "requested_since": "01-01-2024"
+          }
+        },
+        "epa_echo_violations": {
+          "source": "epa_echo_violations",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.348,
+          "bytes": 10744,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 25,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 25,
+            "newest_observation": null,
+            "county_fips": "12086",
+            "county_name": "Miami-Dade County",
+            "system_scope": "active community water systems (CWS) serving the county",
+            "systems_checked": 25,
+            "systems_with_current_violation": 23,
+            "echo_version": "SDWA v2020-02-05 1500"
+          }
+        },
+        "usdm_drought": {
+          "source": "usdm_drought",
+          "component": "drought",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.315,
+          "bytes": 741,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3,
+          "newest_observation": "2026-11-24",
+          "staleness_days": 9.21,
+          "details": {
+            "records": 3,
+            "newest_observation": "2026-11-24",
+            "county_fips": "12086",
+            "county_name": "Miami-Dade County"
+          }
+        },
+        "noaa_nwps_gauges": {
+          "source": "noaa_nwps_gauges",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.188,
+          "bytes": 19333,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 17,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 17,
+            "newest_observation": null,
+            "listed_in_bounding_box": 19,
+            "radius_miles": 50.0
+          }
+        },
+        "noaa_nwps_gauge_status": {
+          "source": "noaa_nwps_gauge_status",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 5,
+          "http_statuses": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.402,
+          "bytes": 18879,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 5,
+          "newest_observation": "2026-12-03T04:30:00Z",
+          "staleness_days": 0.02,
+          "details": {
+            "records": 5,
+            "newest_observation": "2026-12-03T04:30:00Z",
+            "oldest_observation": "2026-12-03T03:42:00Z"
+          }
+        }
+      },
+      "observed": {
+        "county": {
+          "fips": "12086",
+          "name": "Miami-Dade County",
+          "state_fips": "12"
+        },
+        "monitoring_stations": 3028,
+        "systems_checked": 25,
+        "systems_with_current_violation": 23,
+        "results_screened": 709,
+        "results_exceeding_screening_threshold": 1,
+        "pfas_risk": "no_data",
+        "drought_map_date": "2026-11-24",
+        "drought_area_percent": {
+          "none": 63.36,
+          "d0": 36.64,
+          "d1": 29.03,
+          "d2": 3.35,
+          "d3": 0.0,
+          "d4": 0.0
+        },
+        "nearby_gauges": 17,
+        "gauges_polled": 5,
+        "gauges_readable": 5,
+        "gauge_failures": []
+      },
+      "requests": [
+        {
+          "client": "quality",
+          "source": "usgs_wqp_stations",
+          "url": "https://www.waterqualitydata.us/data/Station/search?lat=25.7617&long=-80.1918&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+          "http_status": 200,
+          "latency_s": 1.113,
+          "bytes": 1873822,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-80.1918&y=25.7617&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.168,
+          "bytes": 723,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=12086&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+          "http_status": 200,
+          "latency_s": 0.208,
+          "bytes": 249,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=737&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+          "http_status": 200,
+          "latency_s": 0.14,
+          "bytes": 10495,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "usgs_wqp_results",
+          "url": "https://www.waterqualitydata.us/data/Result/search?lat=25.7617&long=-80.1918&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+          "http_status": 200,
+          "latency_s": 7.76,
+          "bytes": 372059,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-80.1918&y=25.7617&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.175,
+          "bytes": 723,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "usdm_drought",
+          "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=12086&startdate=11%2F12%2F2026&enddate=12%2F3%2F2026&statisticsType=1",
+          "http_status": 200,
+          "latency_s": 0.315,
+          "bytes": 741,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauges",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-80.99641&bbox.ymin=25.03706&bbox.xmax=-79.38719&bbox.ymax=26.48634&srid=EPSG_4326",
+          "http_status": 200,
+          "latency_s": 0.188,
+          "bytes": 19333,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/VAKF1",
+          "http_status": 200,
+          "latency_s": 0.117,
+          "bytes": 3252,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/HLIF1",
+          "http_status": 200,
+          "latency_s": 0.019,
+          "bytes": 3138,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/PDBF1",
+          "http_status": 200,
+          "latency_s": 0.019,
+          "bytes": 4613,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/ATSF1",
+          "http_status": 200,
+          "latency_s": 0.12,
+          "bytes": 4614,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/PEGF1",
+          "http_status": 200,
+          "latency_s": 0.127,
+          "bytes": 3262,
+          "transport_error": null
+        }
+      ],
+      "invariant_violations": []
+    },
+    {
+      "id": "chesapeake-bay-md",
+      "name": "Chesapeake Bay (Annapolis), Maryland",
+      "lat": 38.9784,
+      "lon": -76.4922,
+      "started_at": "2026-12-03T04:55:37+00:00",
+      "elapsed_s": 30.816,
+      "components": {
+        "quality": {
+          "outcome": "scored",
+          "score_input": 30,
+          "label": "poor",
+          "reasons": []
+        },
+        "drought": {
+          "outcome": "scored",
+          "score_input": 2,
+          "label": "D1",
+          "reasons": []
+        },
+        "flood": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "normal",
+          "reasons": []
+        },
+        "composite": {
+          "outcome": "scored",
+          "score_input": 56,
+          "label": "D",
+          "reasons": []
+        }
+      },
+      "sources": {
+        "census_county_lookup": {
+          "source": "census_county_lookup",
+          "component": "quality, drought",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.369,
+          "bytes": 1454,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": [
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "24003",
+                "name": "Anne Arundel County",
+                "state_fips": "24"
+              }
+            },
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "24003",
+                "name": "Anne Arundel County",
+                "state_fips": "24"
+              }
+            }
+          ]
+        },
+        "usgs_wqp_stations": {
+          "source": "usgs_wqp_stations",
+          "component": "quality",
+          "feeds_score": false,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.941,
+          "bytes": 1490903,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2392,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 2392,
+            "newest_observation": null
+          }
+        },
+        "usgs_wqp_results": {
+          "source": "usgs_wqp_results",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 27.298,
+          "bytes": 115485,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 279,
+          "newest_observation": "2024-12-13",
+          "staleness_days": 720.21,
+          "details": {
+            "records": 279,
+            "newest_observation": "2024-12-13",
+            "oldest_observation": "2024-01-08",
+            "requested_since": "01-01-2024"
+          }
+        },
+        "epa_echo_violations": {
+          "source": "epa_echo_violations",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.422,
+          "bytes": 11005,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 28,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 28,
+            "newest_observation": null,
+            "county_fips": "24003",
+            "county_name": "Anne Arundel County",
+            "system_scope": "active community water systems (CWS) serving the county",
+            "systems_checked": 28,
+            "systems_with_current_violation": 3,
+            "echo_version": "SDWA v2020-02-05 1500"
+          }
+        },
+        "usdm_drought": {
+          "source": "usdm_drought",
+          "component": "drought",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.392,
+          "bytes": 741,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3,
+          "newest_observation": "2026-11-24",
+          "staleness_days": 9.21,
+          "details": {
+            "records": 3,
+            "newest_observation": "2026-11-24",
+            "county_fips": "24003",
+            "county_name": "Anne Arundel County"
+          }
+        },
+        "noaa_nwps_gauges": {
+          "source": "noaa_nwps_gauges",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.919,
+          "bytes": 227921,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 203,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 203,
+            "newest_observation": null,
+            "listed_in_bounding_box": 222,
+            "radius_miles": 50.0
+          }
+        },
+        "noaa_nwps_gauge_status": {
+          "source": "noaa_nwps_gauge_status",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 5,
+          "http_statuses": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.42,
+          "bytes": 57909,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 5,
+          "newest_observation": "2026-12-03T04:20:00Z",
+          "staleness_days": 0.02,
+          "details": {
+            "records": 5,
+            "newest_observation": "2026-12-03T04:20:00Z",
+            "oldest_observation": "2026-12-03T03:45:00Z"
+          }
+        }
+      },
+      "observed": {
+        "county": {
+          "fips": "24003",
+          "name": "Anne Arundel County",
+          "state_fips": "24"
+        },
+        "monitoring_stations": 2392,
+        "systems_checked": 28,
+        "systems_with_current_violation": 3,
+        "results_screened": 279,
+        "results_exceeding_screening_threshold": 0,
+        "pfas_risk": "no_data",
+        "drought_map_date": "2026-11-24",
+        "drought_area_percent": {
+          "none": 7.41,
+          "d0": 92.59,
+          "d1": 65.62,
+          "d2": 0.0,
+          "d3": 0.0,
+          "d4": 0.0
+        },
+        "nearby_gauges": 203,
+        "gauges_polled": 5,
+        "gauges_readable": 5,
+        "gauge_failures": []
+      },
+      "requests": [
+        {
+          "client": "quality",
+          "source": "usgs_wqp_stations",
+          "url": "https://www.waterqualitydata.us/data/Station/search?lat=38.9784&long=-76.4922&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+          "http_status": 200,
+          "latency_s": 0.941,
+          "bytes": 1490903,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-76.4922&y=38.9784&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.189,
+          "bytes": 727,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=24003&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+          "http_status": 200,
+          "latency_s": 0.27,
+          "bytes": 248,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=766&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+          "http_status": 200,
+          "latency_s": 0.152,
+          "bytes": 10757,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "usgs_wqp_results",
+          "url": "https://www.waterqualitydata.us/data/Result/search?lat=38.9784&long=-76.4922&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+          "http_status": 200,
+          "latency_s": 27.298,
+          "bytes": 115485,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-76.4922&y=38.9784&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.18,
+          "bytes": 727,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "usdm_drought",
+          "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=24003&startdate=11%2F12%2F2026&enddate=12%2F3%2F2026&statisticsType=1",
+          "http_status": 200,
+          "latency_s": 0.392,
+          "bytes": 741,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauges",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-77.42435&bbox.ymin=38.25376&bbox.xmax=-75.56005&bbox.ymax=39.70304&srid=EPSG_4326",
+          "http_status": 200,
+          "latency_s": 0.919,
+          "bytes": 227921,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/APAM2",
+          "http_status": 200,
+          "latency_s": 0.1,
+          "bytes": 25909,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/BOWM2",
+          "http_status": 200,
+          "latency_s": 0.059,
+          "bytes": 6795,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/MITM2",
+          "http_status": 200,
+          "latency_s": 0.062,
+          "bytes": 3249,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/CLNM2",
+          "http_status": 200,
+          "latency_s": 0.099,
+          "bytes": 11059,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/GBSM2",
+          "http_status": 200,
+          "latency_s": 0.1,
+          "bytes": 10897,
+          "transport_error": null
+        }
+      ],
+      "invariant_violations": []
+    },
+    {
+      "id": "new-orleans-la",
+      "name": "New Orleans, Louisiana",
+      "lat": 29.9511,
+      "lon": -90.0715,
+      "started_at": "2026-12-03T04:56:09+00:00",
+      "elapsed_s": 8.396,
+      "components": {
+        "quality": {
+          "outcome": "scored",
+          "score_input": 85,
+          "label": "good",
+          "reasons": []
+        },
+        "drought": {
+          "outcome": "scored",
+          "score_input": 2,
+          "label": "D1",
+          "reasons": []
+        },
+        "flood": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "normal",
+          "reasons": []
+        },
+        "composite": {
+          "outcome": "scored",
+          "score_input": 81,
+          "label": "B",
+          "reasons": []
+        }
+      },
+      "sources": {
+        "census_county_lookup": {
+          "source": "census_county_lookup",
+          "component": "quality, drought",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.349,
+          "bytes": 1430,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": [
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "22071",
+                "name": "Orleans Parish",
+                "state_fips": "22"
+              }
+            },
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "22071",
+                "name": "Orleans Parish",
+                "state_fips": "22"
+              }
+            }
+          ]
+        },
+        "usgs_wqp_stations": {
+          "source": "usgs_wqp_stations",
+          "component": "quality",
+          "feeds_score": false,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 1.279,
+          "bytes": 2178625,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3469,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 3469,
+            "newest_observation": null
+          }
+        },
+        "usgs_wqp_results": {
+          "source": "usgs_wqp_results",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 4.275,
+          "bytes": 18321,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 28,
+          "newest_observation": "2025-11-19",
+          "staleness_days": 379.21,
+          "details": {
+            "records": 28,
+            "newest_observation": "2025-11-19",
+            "oldest_observation": "2024-01-10",
+            "requested_since": "01-01-2024"
+          }
+        },
+        "epa_echo_violations": {
+          "source": "epa_echo_violations",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.352,
+          "bytes": 1123,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 2,
+            "newest_observation": null,
+            "county_fips": "22071",
+            "county_name": "Orleans Parish",
+            "system_scope": "active community water systems (CWS) serving the county",
+            "systems_checked": 2,
+            "systems_with_current_violation": 0,
+            "echo_version": "SDWA v2020-02-05 1500"
+          }
+        },
+        "usdm_drought": {
+          "source": "usdm_drought",
+          "component": "drought",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.329,
+          "bytes": 729,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3,
+          "newest_observation": "2026-11-24",
+          "staleness_days": 9.21,
+          "details": {
+            "records": 3,
+            "newest_observation": "2026-11-24",
+            "county_fips": "22071",
+            "county_name": "Orleans Parish"
+          }
+        },
+        "noaa_nwps_gauges": {
+          "source": "noaa_nwps_gauges",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 1.39,
+          "bytes": 160257,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 132,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 132,
+            "newest_observation": null,
+            "listed_in_bounding_box": 155,
+            "radius_miles": 50.0
+          }
+        },
+        "noaa_nwps_gauge_status": {
+          "source": "noaa_nwps_gauge_status",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 5,
+          "http_statuses": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.371,
+          "bytes": 117774,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 5,
+          "newest_observation": "2026-12-03T03:45:00Z",
+          "staleness_days": 0.05,
+          "details": {
+            "records": 5,
+            "newest_observation": "2026-12-03T03:45:00Z",
+            "oldest_observation": "2026-12-02T22:56:00Z"
+          }
+        }
+      },
+      "observed": {
+        "county": {
+          "fips": "22071",
+          "name": "Orleans Parish",
+          "state_fips": "22"
+        },
+        "monitoring_stations": 3469,
+        "systems_checked": 2,
+        "systems_with_current_violation": 0,
+        "results_screened": 28,
+        "results_exceeding_screening_threshold": 0,
+        "pfas_risk": "no_data",
+        "drought_map_date": "2026-11-24",
+        "drought_area_percent": {
+          "none": 0.0,
+          "d0": 100.0,
+          "d1": 100.0,
+          "d2": 0.0,
+          "d3": 0.0,
+          "d4": 0.0
+        },
+        "nearby_gauges": 132,
+        "gauges_polled": 5,
+        "gauges_readable": 5,
+        "gauge_failures": []
+      },
+      "requests": [
+        {
+          "client": "quality",
+          "source": "usgs_wqp_stations",
+          "url": "https://www.waterqualitydata.us/data/Station/search?lat=29.9511&long=-90.0715&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+          "http_status": 200,
+          "latency_s": 1.279,
+          "bytes": 2178625,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-90.0715&y=29.9511&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.175,
+          "bytes": 715,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=22071&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+          "http_status": 200,
+          "latency_s": 0.246,
+          "bytes": 244,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=897&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+          "http_status": 200,
+          "latency_s": 0.106,
+          "bytes": 879,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "usgs_wqp_results",
+          "url": "https://www.waterqualitydata.us/data/Result/search?lat=29.9511&long=-90.0715&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+          "http_status": 200,
+          "latency_s": 4.275,
+          "bytes": 18321,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-90.0715&y=29.9511&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.174,
+          "bytes": 715,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "usdm_drought",
+          "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=22071&startdate=11%2F12%2F2026&enddate=12%2F3%2F2026&statisticsType=1",
+          "http_status": 200,
+          "latency_s": 0.329,
+          "bytes": 729,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauges",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-90.90783&bbox.ymin=29.22646&bbox.xmax=-89.23517&bbox.ymax=30.67574&srid=EPSG_4326",
+          "http_status": 200,
+          "latency_s": 1.39,
+          "bytes": 160257,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/NORL1",
+          "http_status": 200,
+          "latency_s": 0.032,
+          "bytes": 60983,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/BBSL1",
+          "http_status": 200,
+          "latency_s": 0.098,
+          "bytes": 3722,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/LBSL1",
+          "http_status": 200,
+          "latency_s": 0.114,
+          "bytes": 10838,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/FBML1",
+          "http_status": 200,
+          "latency_s": 0.103,
+          "bytes": 5148,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/RRVL1",
+          "http_status": 200,
+          "latency_s": 0.024,
+          "bytes": 37083,
+          "transport_error": null
+        }
+      ],
+      "invariant_violations": []
+    },
+    {
+      "id": "fresno-ca",
+      "name": "Fresno, California",
+      "lat": 36.7378,
+      "lon": -119.7871,
+      "started_at": "2026-12-03T04:56:19+00:00",
+      "elapsed_s": 2.891,
+      "components": {
+        "quality": {
+          "outcome": "scored",
+          "score_input": 10,
+          "label": "poor",
+          "reasons": []
+        },
+        "drought": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "None",
+          "reasons": []
+        },
+        "flood": {
+          "outcome": "abstained",
+          "score_input": null,
+          "label": "unavailable",
+          "reasons": [
+            "noaa_nwps_gauge_status: 0 of 21 nearby gauges report a flood category (not_defined: 16, obs_not_current: 5)"
+          ]
+        },
+        "composite": {
+          "outcome": "abstained",
+          "score_input": null,
+          "label": null,
+          "reasons": [
+            "noaa_nwps_gauge_status: 0 of 21 nearby gauges report a flood category (not_defined: 16, obs_not_current: 5)"
+          ]
+        }
+      },
+      "sources": {
+        "census_county_lookup": {
+          "source": "census_county_lookup",
+          "component": "quality, drought",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.351,
+          "bytes": 1434,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": [
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "06019",
+                "name": "Fresno County",
+                "state_fips": "06"
+              }
+            },
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "06019",
+                "name": "Fresno County",
+                "state_fips": "06"
+              }
+            }
+          ]
+        },
+        "usgs_wqp_stations": {
+          "source": "usgs_wqp_stations",
+          "component": "quality",
+          "feeds_score": false,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.415,
+          "bytes": 326215,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 531,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 531,
+            "newest_observation": null
+          }
+        },
+        "usgs_wqp_results": {
+          "source": "usgs_wqp_results",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 1.159,
+          "bytes": 1754,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 0,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 0,
+            "newest_observation": null,
+            "oldest_observation": null,
+            "requested_since": "01-01-2024"
+          }
+        },
+        "epa_echo_violations": {
+          "source": "epa_echo_violations",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.392,
+          "bytes": 38852,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 102,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 102,
+            "newest_observation": null,
+            "county_fips": "06019",
+            "county_name": "Fresno County",
+            "system_scope": "active community water systems (CWS) serving the county",
+            "systems_checked": 102,
+            "systems_with_current_violation": 25,
+            "echo_version": "SDWA v2020-02-05 1500"
+          }
+        },
+        "usdm_drought": {
+          "source": "usdm_drought",
+          "component": "drought",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.317,
+          "bytes": 724,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 3,
+          "newest_observation": "2026-11-24",
+          "staleness_days": 9.21,
+          "details": {
+            "records": 3,
+            "newest_observation": "2026-11-24",
+            "county_fips": "06019",
+            "county_name": "Fresno County"
+          }
+        },
+        "noaa_nwps_gauges": {
+          "source": "noaa_nwps_gauges",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.235,
+          "bytes": 30509,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 21,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 21,
+            "newest_observation": null,
+            "listed_in_bounding_box": 30,
+            "radius_miles": 50.0
+          }
+        },
+        "noaa_nwps_gauge_status": {
+          "source": "noaa_nwps_gauge_status",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 0,
+          "http_statuses": [],
+          "transport_errors": [],
+          "latency_s": 0,
+          "bytes": 0,
+          "outcome": "failed",
+          "reason": "0 of 21 nearby gauges report a flood category (not_defined: 16, obs_not_current: 5)",
+          "parsed_records": null,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": null
+        }
+      },
+      "observed": {
+        "county": {
+          "fips": "06019",
+          "name": "Fresno County",
+          "state_fips": "06"
+        },
+        "monitoring_stations": 531,
+        "systems_checked": 102,
+        "systems_with_current_violation": 25,
+        "results_screened": 0,
+        "results_exceeding_screening_threshold": 0,
+        "pfas_risk": "no_data",
+        "drought_map_date": "2026-11-24",
+        "drought_area_percent": {
+          "none": 100.0,
+          "d0": 0.0,
+          "d1": 0.0,
+          "d2": 0.0,
+          "d3": 0.0,
+          "d4": 0.0
+        },
+        "nearby_gauges": 21,
+        "gauges_polled": 0,
+        "gauges_readable": 0,
+        "gauge_failures": []
+      },
+      "requests": [
+        {
+          "client": "quality",
+          "source": "usgs_wqp_stations",
+          "url": "https://www.waterqualitydata.us/data/Station/search?lat=36.7378&long=-119.7871&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+          "http_status": 200,
+          "latency_s": 0.415,
+          "bytes": 326215,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-119.7871&y=36.7378&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.177,
+          "bytes": 717,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=06019&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+          "http_status": 200,
+          "latency_s": 0.206,
+          "bytes": 251,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=926&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+          "http_status": 200,
+          "latency_s": 0.186,
+          "bytes": 38601,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "usgs_wqp_results",
+          "url": "https://www.waterqualitydata.us/data/Result/search?lat=36.7378&long=-119.7871&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+          "http_status": 200,
+          "latency_s": 1.159,
+          "bytes": 1754,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-119.7871&y=36.7378&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.174,
+          "bytes": 717,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "usdm_drought",
+          "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=06019&startdate=11%2F12%2F2026&enddate=12%2F3%2F2026&statisticsType=1",
+          "http_status": 200,
+          "latency_s": 0.317,
+          "bytes": 724,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauges",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-120.69134&bbox.ymin=36.01316&bbox.xmax=-118.88286&bbox.ymax=37.46244&srid=EPSG_4326",
+          "http_status": 200,
+          "latency_s": 0.235,
+          "bytes": 30509,
+          "transport_error": null
+        }
+      ],
+      "invariant_violations": []
+    }
+  ]
+}

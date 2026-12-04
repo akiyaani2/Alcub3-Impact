@@ -33,7 +33,7 @@ jobs:
       - name: Install BasinKit
         run: |
           python -m pip install --upgrade pip
-          pip install -e waterwatch[dev]
+          pip install -e "waterwatch[dev]" numpy
       - name: Run tests
         run: pytest -q waterwatch/tests
       - name: Compile toolkit and observatory scripts

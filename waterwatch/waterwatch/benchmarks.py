@@ -44,6 +44,8 @@ def _summarize_pulse(location: dict[str, Any], pulse: dict[str, Any]) -> dict[st
         "expected_signal": location["expected_signal"],
         "score": score.get("overall_score"),
         "grade": score.get("grade"),
+        "score_status": score.get("status"),
+        "abstention_reasons": (score.get("abstention") or {}).get("details", []),
         "quality_grade": quality.get("quality_grade"),
         "drought_level": drought.get("drought_level"),
         "flood_status": flood.get("flood_status"),

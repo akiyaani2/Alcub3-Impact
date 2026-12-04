@@ -14,8 +14,13 @@ def main() -> None:
 
     print("Phoenix Water Pulse")
     print("-------------------")
-    print(f"Overall score: {pulse['score']['overall_score']}")
-    print(f"Grade: {pulse['score']['grade']}")
+    if pulse["score"]["status"] == "unavailable":
+        print("Overall score: unavailable (no grade issued)")
+        for reason in pulse["score"]["abstention"]["details"]:
+            print(f"  - {reason}")
+    else:
+        print(f"Overall score: {pulse['score']['overall_score']}")
+        print(f"Grade: {pulse['score']['grade']}")
     print(f"Quality grade: {pulse['quality']['quality_grade']}")
     print(f"Drought level: {pulse['drought']['drought_level']}")
     print(f"Flood status: {pulse['flood']['flood_status']}")

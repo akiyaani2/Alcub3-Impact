@@ -81,11 +81,25 @@ def test_pfas_risk_escalates_when_threshold_exceeded():
         )
         detected = client._assess_pfas_risk(
             [
-                {"contaminant": "PFOS", "exceeds_limit": False},
+                {"contaminant": "PFOS", "value": 2.1, "exceeds_limit": False},
             ]
         )
+        not_detected = client._assess_pfas_risk(
+            [
+                # How the portal lists a non-detect: a row with no measured value.
+                {
+                    "contaminant": "Perfluorooctanoic acid",
+                    "value": None,
+                    "detection_condition": "Not Detected",
+                    "exceeds_limit": False,
+                },
+            ]
+        )
+        no_data = client._assess_pfas_risk([{"contaminant": "Arsenic", "value": 2.0}])
     finally:
         client.close()
 
     assert elevated == "elevated"
     assert detected == "detected"
+    assert not_detected == "not_detected"
+    assert no_data == "no_data"

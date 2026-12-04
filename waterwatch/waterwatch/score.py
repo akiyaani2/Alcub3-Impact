@@ -20,14 +20,43 @@ GRADE_THRESHOLDS = [
 ]
 
 
+# Raw input each component must carry. A missing or null value means "unknown",
+# never "fine": the scorer abstains instead of substituting a best-case default.
+REQUIRED_INPUT = {
+    "quality": "quality_score",
+    "drought": "drought_score",
+    "flood": "flood_score",
+}
+
+
 class WaterScorer:
     """Computes composite water health score from quality, drought, and flood data."""
 
+    @staticmethod
+    def _unavailable_reasons(name: str, payload: dict) -> list[str]:
+        """Return why a component cannot be scored, or [] if it can."""
+        key = REQUIRED_INPUT[name]
+        if payload.get("status") == "unavailable":
+            return list(payload.get("unavailable_reasons") or [f"{name}: source unavailable"])
+        value = payload.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return [f"{name}: missing {key}"]
+        return []
+
     def compute(self, *, quality: dict, drought: dict, flood: dict) -> dict:
+        payloads = {"quality": quality, "drought": drought, "flood": flood}
+        unavailable = {
+            name: reasons
+            for name, payload in payloads.items()
+            if (reasons := self._unavailable_reasons(name, payload))
+        }
+        if unavailable:
+            return self._abstain(payloads, unavailable)
+
         # Extract component scores (0-100 scale, higher = better)
-        quality_score = quality.get("quality_score", 50)
-        drought_score = self._drought_to_score(drought.get("drought_score", 0))
-        flood_score = self._flood_to_score(flood.get("flood_score", 0))
+        quality_score = quality["quality_score"]
+        drought_score = self._drought_to_score(drought["drought_score"])
+        flood_score = self._flood_to_score(flood["flood_score"])
 
         # Weighted composite
         composite = (
@@ -66,6 +95,8 @@ class WaterScorer:
             })
 
         return {
+            "status": "ok",
+            "abstention": None,
             "evidence_tier": "estimated",
             "overall_score": composite,
             "grade": grade,
@@ -97,6 +128,60 @@ class WaterScorer:
                 "note": "Score is 0-100 (higher = better water health). "
                         "Based on EPA water quality data, NOAA flood predictions, "
                         "and US Drought Monitor conditions.",
+            },
+        }
+
+    def _abstain(self, payloads: dict, unavailable: dict) -> dict:
+        """Refuse to grade when any weighted component is unknown.
+
+        No partial composite is produced: re-weighting the surviving components would
+        publish a number that silently means something different from every other score.
+        Components that *are* readable are still reported individually.
+        """
+        to_score = {
+            "quality": lambda v: v,
+            "drought": self._drought_to_score,
+            "flood": self._flood_to_score,
+        }
+        components = {}
+        for name, payload in payloads.items():
+            if name in unavailable:
+                components[name] = {
+                    "status": "unavailable",
+                    "score": None,
+                    "weight": WEIGHTS[name],
+                    "weighted": None,
+                    "unavailable_reasons": unavailable[name],
+                }
+            else:
+                score = to_score[name](payload[REQUIRED_INPUT[name]])
+                components[name] = {
+                    "status": "ok",
+                    "score": score,
+                    "weight": WEIGHTS[name],
+                    "weighted": round(score * WEIGHTS[name], 1),
+                }
+        reasons = [r for name in sorted(unavailable) for r in unavailable[name]]
+        return {
+            "status": "unavailable",
+            "abstention": {
+                "reason": "One or more weighted inputs could not be read; no grade issued.",
+                "unavailable_components": sorted(unavailable),
+                "details": reasons,
+            },
+            "evidence_tier": "unavailable",
+            "overall_score": None,
+            "grade": None,
+            "grade_label": "Unavailable",
+            "components": components,
+            "concerns": [],
+            "methodology": {
+                "version": "v0.1",
+                "evidence_tier": "unavailable",
+                "weights": WEIGHTS,
+                "note": "No score is issued when a federal source fails, times out, or "
+                        "returns a payload BasinKit does not recognise. Missing data is "
+                        "never scored as good conditions.",
             },
         }
 

@@ -61,6 +61,25 @@ Current public components:
 
 This public score is a trust-building first release, not a final scientific standard.
 
+#### Abstention (fail-closed) rule
+
+A Water Pulse score is only issued when all three weighted components could be read.
+If a federal source errors, times out, or answers with a payload BasinKit does not
+recognise (for example an HTML maintenance page or a renamed JSON envelope), that
+component is reported as `status: "unavailable"` with the reason, and the composite is
+withheld: `overall_score` and `grade` are `null`, and `abstention.details` lists every
+source that failed. No partial composite is computed from the surviving components.
+
+Missing data is never scored as good conditions. Before this rule, an unreadable source
+was indistinguishable from "no violations / no drought / no flooding", so a location
+with every connector down received 85 / 100 / 100 on the three components and a
+composite of 93 ("A").
+
+Known remaining gap: a source that answers correctly but has no coverage for a
+location (no monitoring stations, no gauges within range) is still scored as clear.
+`monitoring_stations`, `nearby_gauges`, `gauges_polled` and `gauges_readable` expose
+that coverage so a consumer can discount it.
+
 The current score payload and public methodology version should be treated consistently as **`v0.1`**.
 
 ## AI Water Footprint
