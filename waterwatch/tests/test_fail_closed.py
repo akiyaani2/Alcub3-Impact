@@ -156,7 +156,7 @@ def test_total_source_failure_issues_no_grade(mode):
     score = pulse["score"]
     assert score["status"] == "unavailable"
     assert score["overall_score"] is None
-    assert score["grade"] is None
+    assert "grade" not in score
     assert score["abstention"]["unavailable_components"] == ["drought", "flood", "quality"]
     assert score["abstention"]["details"], "abstention must say why"
     assert pulse["quality"]["quality_score"] is None
@@ -170,9 +170,12 @@ def test_total_source_failure_issues_no_grade(mode):
 def test_healthy_sources_still_score():
     pulse = _pulse(_federal(ALL_CLEAR))
 
-    assert pulse["score"]["status"] == "ok"
+    # Every source was read, so nothing abstains; the composite itself is withheld as
+    # unvalidated and no grade is issued.
+    assert pulse["score"]["status"] == "withheld"
     assert pulse["score"]["abstention"] is None
-    assert pulse["score"]["overall_score"] == 93
+    assert pulse["score"]["overall_score"] is None and "grade" not in pulse["score"]
+    assert len(pulse["score"]["findings"]) == 4
     assert pulse["quality"]["status"] == "ok"
     assert pulse["drought"]["status"] == "ok"
     assert pulse["flood"]["status"] == "ok"
@@ -215,7 +218,8 @@ def test_recorded_shapes_parse_into_real_values():
     assert reading["observed_at"] == "2026-12-03T03:00:00Z"
 
     # One violation and no exceedance is "fair" (60); D0 is 80; no flooding is 100.
-    assert pulse["score"]["overall_score"] == round(60 * 0.45 + 80 * 0.30 + 100 * 0.25)
+    components = pulse["score"]["components"]
+    assert [components[c]["score"] for c in ("quality", "drought", "flood")] == [60, 80, 100]
 
 
 def test_requests_follow_the_documented_contracts():
@@ -436,7 +440,7 @@ def test_one_unreadable_source_makes_only_its_component_abstain(
     pulse = _pulse(_federal(ALL_CLEAR, **{source: responder}))
 
     score = pulse["score"]
-    assert score["overall_score"] is None and score["grade"] is None
+    assert score["overall_score"] is None and "grade" not in score
     assert score["abstention"]["unavailable_components"] == components
     assert any(reason in detail for detail in score["abstention"]["details"]), (
         score["abstention"]["details"]
@@ -619,5 +623,5 @@ def test_bounding_box_encloses_the_search_radius():
 def test_scorer_never_substitutes_defaults_for_missing_inputs(quality, drought, flood, missing):
     result = WaterScorer().compute(quality=quality, drought=drought, flood=flood)
     assert result["overall_score"] is None
-    assert result["grade"] is None
+    assert "grade" not in result
     assert result["abstention"]["unavailable_components"] == [missing]

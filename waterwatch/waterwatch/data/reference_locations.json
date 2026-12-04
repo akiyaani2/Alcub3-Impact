@@ -7,7 +7,8 @@
       "lon": -112.074,
       "benchmark_focus": "urban water stress",
       "expected_signal": "high drought sensitivity and elevated regional water stress",
-      "notes": "Use for desert-urban water-intelligence and AI infrastructure siting context."
+      "notes": "Use for desert-urban water-intelligence and AI infrastructure siting context.",
+      "expected_county_fips": "04013"
     },
     {
       "id": "tucson-az",
@@ -16,7 +17,8 @@
       "lon": -110.9747,
       "benchmark_focus": "municipal desert utility context",
       "expected_signal": "drought and groundwater pressure in a lower-density desert city",
-      "notes": "Useful for utility and public-sector benchmark comparisons."
+      "notes": "Useful for utility and public-sector benchmark comparisons.",
+      "expected_county_fips": "04019"
     },
     {
       "id": "flint-mi",
@@ -25,7 +27,8 @@
       "lon": -83.6875,
       "benchmark_focus": "public water trust",
       "expected_signal": "quality and trust-oriented benchmark, not drought-led",
-      "notes": "Use for public-data transparency and quality-trust use cases."
+      "notes": "Use for public-data transparency and quality-trust use cases.",
+      "expected_county_fips": "26049"
     },
     {
       "id": "jackson-ms",
@@ -34,7 +37,8 @@
       "lon": -90.1848,
       "benchmark_focus": "infrastructure reliability",
       "expected_signal": "utility and resilience benchmark rather than extreme basin scarcity",
-      "notes": "Useful for institutional water-system and resilience narratives."
+      "notes": "Useful for institutional water-system and resilience narratives.",
+      "expected_county_fips": "28049"
     },
     {
       "id": "new-york-ny",
@@ -43,16 +47,18 @@
       "lon": -74.006,
       "benchmark_focus": "large-city baseline",
       "expected_signal": "comparatively lower drought signal and stronger monitoring density",
-      "notes": "Use as a dense, better-instrumented urban comparison point."
+      "notes": "Use as a dense, better-instrumented urban comparison point.",
+      "expected_county_fips": "36061"
     },
     {
       "id": "lake-mead-nv",
-      "name": "Lake Mead, Nevada",
-      "lat": 36.1147,
-      "lon": -114.4942,
+      "name": "Lake Mead (Boulder Basin), Clark County, Nevada",
+      "lat": 36.1,
+      "lon": -114.8,
       "benchmark_focus": "surface-water stress",
       "expected_signal": "strong drought and reservoir-decline narrative",
-      "notes": "Pairs well with Observatory imagery and regional drought storytelling."
+      "notes": "Point is in Boulder Basin on the Nevada side. Lake Mead itself spans Clark County, NV and Mohave County, AZ; the earlier point (36.1147, -114.4942) labelled 'Lake Mead, Nevada' was in Mohave County, AZ.",
+      "expected_county_fips": "32003"
     }
   ]
 }

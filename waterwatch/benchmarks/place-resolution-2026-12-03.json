@@ -1,0 +1,1604 @@
+{
+  "recorded_at": "2026-12-04T03:13:30+00:00",
+  "results": [
+    {
+      "query": "Lake Mead, Nevada",
+      "status": "resolved",
+      "kind": "waterbody",
+      "name": "Lake Mead",
+      "reason": null,
+      "county": null,
+      "counties": [
+        {
+          "fips": "04015",
+          "name": "Mohave County",
+          "state": "AZ"
+        },
+        {
+          "fips": "32003",
+          "name": "Clark County",
+          "state": "NV"
+        }
+      ],
+      "states": [
+        "AZ",
+        "NV"
+      ],
+      "candidates": [
+        {
+          "kind": "waterbody",
+          "name": "Lake Mead",
+          "gnis_id": "7862",
+          "mapped_area_km2": 549.168,
+          "polygons": 3,
+          "bbox": [
+            -114.875,
+            35.995,
+            -113.779,
+            36.538
+          ],
+          "counties": [
+            {
+              "fips": "04015",
+              "name": "Mohave County",
+              "state": "AZ"
+            },
+            {
+              "fips": "32003",
+              "name": "Clark County",
+              "state": "NV"
+            }
+          ],
+          "states": [
+            "AZ",
+            "NV"
+          ]
+        }
+      ],
+      "notes": [
+        "The water body touches 2 counties in 2 state(s); county-keyed sources need one named explicitly. No county was chosen.",
+        "mapped_area_km2 is the National Hydrography Dataset's mapped polygon area, not the current water surface."
+      ],
+      "sources": [
+        {
+          "source": "usgs_nhd_waterbody",
+          "url": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?where=UPPER%28gnis_name%29%3D%27LAKE+MEAD%27&outFields=gnis_id%2Cgnis_name%2Careasqkm%2Cftype&returnGeometry=true&maxAllowableOffset=0.01&geometryPrecision=3&outSR=4326&f=json",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "query": "Lake Powell, Utah",
+      "status": "resolved",
+      "kind": "waterbody",
+      "name": "Lake Powell",
+      "reason": null,
+      "county": null,
+      "counties": [
+        {
+          "fips": "04005",
+          "name": "Coconino County",
+          "state": "AZ"
+        },
+        {
+          "fips": "49017",
+          "name": "Garfield County",
+          "state": "UT"
+        },
+        {
+          "fips": "49025",
+          "name": "Kane County",
+          "state": "UT"
+        },
+        {
+          "fips": "49037",
+          "name": "San Juan County",
+          "state": "UT"
+        }
+      ],
+      "states": [
+        "AZ",
+        "UT"
+      ],
+      "candidates": [
+        {
+          "kind": "waterbody",
+          "name": "Lake Powell",
+          "gnis_id": "1431462",
+          "mapped_area_km2": 520.199,
+          "polygons": 5,
+          "bbox": [
+            -111.576,
+            36.844,
+            -110.042,
+            38.058
+          ],
+          "counties": [
+            {
+              "fips": "04005",
+              "name": "Coconino County",
+              "state": "AZ"
+            },
+            {
+              "fips": "49017",
+              "name": "Garfield County",
+              "state": "UT"
+            },
+            {
+              "fips": "49025",
+              "name": "Kane County",
+              "state": "UT"
+            },
+            {
+              "fips": "49037",
+              "name": "San Juan County",
+              "state": "UT"
+            }
+          ],
+          "states": [
+            "AZ",
+            "UT"
+          ]
+        }
+      ],
+      "notes": [
+        "The water body touches 4 counties in 2 state(s); county-keyed sources need one named explicitly. No county was chosen.",
+        "mapped_area_km2 is the National Hydrography Dataset's mapped polygon area, not the current water surface."
+      ],
+      "sources": [
+        {
+          "source": "usgs_nhd_waterbody",
+          "url": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?where=UPPER%28gnis_name%29%3D%27LAKE+POWELL%27&outFields=gnis_id%2Cgnis_name%2Careasqkm%2Cftype&returnGeometry=true&maxAllowableOffset=0.01&geometryPrecision=3&outSR=4326&f=json",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "query": "Lake Tahoe",
+      "status": "unresolved",
+      "kind": null,
+      "name": null,
+      "reason": "ambiguous: 6 waterbody candidates share this name (CA/NV, FL, GA, NC, VA, WI); add a state or be more specific",
+      "county": null,
+      "counties": [],
+      "states": [],
+      "candidates": [
+        {
+          "kind": "waterbody",
+          "name": "Lake Tahoe",
+          "gnis_id": "1654975",
+          "mapped_area_km2": 497.663,
+          "polygons": 1,
+          "bbox": [
+            -120.164,
+            38.928,
+            -119.928,
+            39.248
+          ],
+          "counties": [
+            {
+              "fips": "06017",
+              "name": "El Dorado County",
+              "state": "CA"
+            },
+            {
+              "fips": "06061",
+              "name": "Placer County",
+              "state": "CA"
+            },
+            {
+              "fips": "32005",
+              "name": "Douglas County",
+              "state": "NV"
+            },
+            {
+              "fips": "32031",
+              "name": "Washoe County",
+              "state": "NV"
+            },
+            {
+              "fips": "32510",
+              "name": "Carson City",
+              "state": "NV"
+            }
+          ],
+          "states": [
+            "CA",
+            "NV"
+          ]
+        },
+        {
+          "kind": "waterbody",
+          "name": "Lake Tahoe",
+          "gnis_id": "1575226",
+          "mapped_area_km2": 0.142,
+          "polygons": 1,
+          "bbox": [
+            -90.088,
+            46.164,
+            -90.08,
+            46.167
+          ],
+          "counties": [
+            {
+              "fips": "55051",
+              "name": "Iron County",
+              "state": "WI"
+            }
+          ],
+          "states": [
+            "WI"
+          ]
+        },
+        {
+          "kind": "waterbody",
+          "name": "Lake Tahoe",
+          "gnis_id": "305092",
+          "mapped_area_km2": 0.093,
+          "polygons": 1,
+          "bbox": [
+            -80.299,
+            25.878,
+            -80.296,
+            25.882
+          ],
+          "counties": [
+            {
+              "fips": "12086",
+              "name": "Miami-Dade County",
+              "state": "FL"
+            }
+          ],
+          "states": [
+            "FL"
+          ]
+        },
+        {
+          "kind": "waterbody",
+          "name": "Lake Tahoe",
+          "gnis_id": "338260",
+          "mapped_area_km2": 0.075,
+          "polygons": 1,
+          "bbox": [
+            -84.484,
+            33.553,
+            -84.479,
+            33.556
+          ],
+          "counties": [
+            {
+              "fips": "13121",
+              "name": "Fulton County",
+              "state": "GA"
+            }
+          ],
+          "states": [
+            "GA"
+          ]
+        },
+        {
+          "kind": "waterbody",
+          "name": "Lake Tahoe",
+          "gnis_id": "1017154",
+          "mapped_area_km2": 0.024,
+          "polygons": 1,
+          "bbox": [
+            -82.673,
+            35.309,
+            -82.671,
+            35.31
+          ],
+          "counties": [
+            {
+              "fips": "37175",
+              "name": "Transylvania County",
+              "state": "NC"
+            }
+          ],
+          "states": [
+            "NC"
+          ]
+        },
+        {
+          "kind": "waterbody",
+          "name": "Lake Tahoe",
+          "gnis_id": "1475435",
+          "mapped_area_km2": 0.011,
+          "polygons": 1,
+          "bbox": [
+            -78.323,
+            37.684,
+            -78.321,
+            37.685
+          ],
+          "counties": [
+            {
+              "fips": "51029",
+              "name": "Buckingham County",
+              "state": "VA"
+            }
+          ],
+          "states": [
+            "VA"
+          ]
+        }
+      ],
+      "notes": [],
+      "sources": [
+        {
+          "source": "usgs_nhd_waterbody",
+          "url": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?where=UPPER%28gnis_name%29%3D%27LAKE+TAHOE%27&outFields=gnis_id%2Cgnis_name%2Careasqkm%2Cftype&returnGeometry=true&maxAllowableOffset=0.01&geometryPrecision=3&outSR=4326&f=json",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "query": "Lake Mead, Florida",
+      "status": "unresolved",
+      "kind": null,
+      "name": null,
+      "reason": "no water body named 'Lake Mead' touches Florida; 3 elsewhere share the name",
+      "county": null,
+      "counties": [],
+      "states": [],
+      "candidates": [
+        {
+          "kind": "waterbody",
+          "name": "Lake Mead",
+          "gnis_id": "7862",
+          "mapped_area_km2": 549.168,
+          "polygons": 3,
+          "bbox": [
+            -114.875,
+            35.995,
+            -113.779,
+            36.538
+          ],
+          "counties": [
+            {
+              "fips": "04015",
+              "name": "Mohave County",
+              "state": "AZ"
+            },
+            {
+              "fips": "32003",
+              "name": "Clark County",
+              "state": "NV"
+            }
+          ],
+          "states": [
+            "AZ",
+            "NV"
+          ]
+        },
+        {
+          "kind": "waterbody",
+          "name": "Lake Mead",
+          "gnis_id": "1601320",
+          "mapped_area_km2": 0.107,
+          "polygons": 1,
+          "bbox": [
+            -107.116,
+            44.383,
+            -107.111,
+            44.387
+          ],
+          "counties": [
+            {
+              "fips": "56019",
+              "name": "Johnson County",
+              "state": "WY"
+            }
+          ],
+          "states": [
+            "WY"
+          ]
+        },
+        {
+          "kind": "waterbody",
+          "name": "Lake Mead",
+          "gnis_id": "208805",
+          "mapped_area_km2": 0.015,
+          "polygons": 1,
+          "bbox": [
+            -73.688,
+            41.102,
+            -73.687,
+            41.104
+          ],
+          "counties": [
+            {
+              "fips": "09190",
+              "name": "Western Connecticut Planning Region",
+              "state": "CT"
+            }
+          ],
+          "states": [
+            "CT"
+          ]
+        }
+      ],
+      "notes": [],
+      "sources": [
+        {
+          "source": "usgs_nhd_waterbody",
+          "url": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?where=UPPER%28gnis_name%29%3D%27LAKE+MEAD%27&outFields=gnis_id%2Cgnis_name%2Careasqkm%2Cftype&returnGeometry=true&maxAllowableOffset=0.01&geometryPrecision=3&outSR=4326&f=json",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "query": "Springfield",
+      "status": "unresolved",
+      "kind": null,
+      "name": null,
+      "reason": "ambiguous: 68 populated place candidates share this name (AL, AR, CA, CO, FL, GA, ID, IL, IN, KY, LA, MA, MD, ME, MI, MN, MO, NC, NE, NH, NJ, NY, OH, OR, PA, SC, SD, TN, TX, VA, VI, VT, WI, WV); add a state or be more specific",
+      "county": null,
+      "counties": [],
+      "states": [],
+      "candidates": [
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "157095",
+          "states": [
+            "AL"
+          ],
+          "county_name": "Clarke"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "137323",
+          "states": [
+            "AL"
+          ],
+          "county_name": "Elmore"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "157097",
+          "states": [
+            "AL"
+          ],
+          "county_name": "Lauderdale"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "157096",
+          "states": [
+            "AL"
+          ],
+          "county_name": "Randolph"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "55130",
+          "states": [
+            "AR"
+          ],
+          "county_name": "Conway"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "267609",
+          "states": [
+            "CA"
+          ],
+          "county_name": "Tuolumne"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "203868",
+          "states": [
+            "CO"
+          ],
+          "county_name": "Baca"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "291570",
+          "states": [
+            "FL"
+          ],
+          "county_name": "Bay"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "291571",
+          "states": [
+            "FL"
+          ],
+          "county_name": "Duval"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1685812",
+          "states": [
+            "GA"
+          ],
+          "county_name": "Cherokee"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1672575",
+          "states": [
+            "GA"
+          ],
+          "county_name": "Clayton"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1687502",
+          "states": [
+            "GA"
+          ],
+          "county_name": "DeKalb"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1671253",
+          "states": [
+            "GA"
+          ],
+          "county_name": "Dougherty"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "333107",
+          "states": [
+            "GA"
+          ],
+          "county_name": "Effingham"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "333106",
+          "states": [
+            "GA"
+          ],
+          "county_name": "Hancock"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1673614",
+          "states": [
+            "GA"
+          ],
+          "county_name": "Newton"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "358112",
+          "states": [
+            "GA"
+          ],
+          "county_name": "Richmond"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "326528",
+          "states": [
+            "GA"
+          ],
+          "county_name": "Taliaferro"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "400107",
+          "states": [
+            "ID"
+          ],
+          "county_name": "Bingham"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "426595",
+          "states": [
+            "IL"
+          ],
+          "county_name": "Sangamon"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "444009",
+          "states": [
+            "IN"
+          ],
+          "county_name": "LaPorte"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "444010",
+          "states": [
+            "IN"
+          ],
+          "county_name": "Posey"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "504157",
+          "states": [
+            "KY"
+          ],
+          "county_name": "Washington"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "556125",
+          "states": [
+            "LA"
+          ],
+          "county_name": "Livingston"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "609092",
+          "states": [
+            "MA"
+          ],
+          "county_name": "Hampden"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1676130",
+          "states": [
+            "MD"
+          ],
+          "county_name": "Calvert"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "591337",
+          "states": [
+            "MD"
+          ],
+          "county_name": "Montgomery"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "598113",
+          "states": [
+            "MD"
+          ],
+          "county_name": "Prince George's"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "592939",
+          "states": [
+            "MD"
+          ],
+          "county_name": "Talbot"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "576121",
+          "states": [
+            "ME"
+          ],
+          "county_name": "Penobscot"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "638622",
+          "states": [
+            "MI"
+          ],
+          "county_name": "Calhoun"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "638623",
+          "states": [
+            "MI"
+          ],
+          "county_name": "Oakland"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "652489",
+          "states": [
+            "MN"
+          ],
+          "county_name": "Brown"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "735864",
+          "states": [
+            "MO"
+          ],
+          "county_name": "Christian"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "735864",
+          "states": [
+            "MO"
+          ],
+          "county_name": "Greene"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1022758",
+          "states": [
+            "NC"
+          ],
+          "county_name": "Guilford"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1005745",
+          "states": [
+            "NC"
+          ],
+          "county_name": "Mecklenburg"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1022757",
+          "states": [
+            "NC"
+          ],
+          "county_name": "Scotland"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "833737",
+          "states": [
+            "NE"
+          ],
+          "county_name": "Sarpy"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "870107",
+          "states": [
+            "NH"
+          ],
+          "county_name": "Sullivan"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "882958",
+          "states": [
+            "NJ"
+          ],
+          "county_name": "Burlington"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "880818",
+          "states": [
+            "NJ"
+          ],
+          "county_name": "Union"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "966096",
+          "states": [
+            "NY"
+          ],
+          "county_name": "Otsego"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1065370",
+          "states": [
+            "OH"
+          ],
+          "county_name": "Clark"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1127456",
+          "states": [
+            "OR"
+          ],
+          "county_name": "Lane"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1204706",
+          "states": [
+            "PA"
+          ],
+          "county_name": "Bradford"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1188289",
+          "states": [
+            "PA"
+          ],
+          "county_name": "Delaware"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1237399",
+          "states": [
+            "SC"
+          ],
+          "county_name": "Beaufort"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1253262",
+          "states": [
+            "SC"
+          ],
+          "county_name": "Charleston"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1226837",
+          "states": [
+            "SC"
+          ],
+          "county_name": "Orangeburg"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1258297",
+          "states": [
+            "SD"
+          ],
+          "county_name": "Bon Homme"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1308023",
+          "states": [
+            "TN"
+          ],
+          "county_name": "Blount"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1271139",
+          "states": [
+            "TN"
+          ],
+          "county_name": "Robertson"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1380593",
+          "states": [
+            "TX"
+          ],
+          "county_name": "Anderson"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "2034931",
+          "states": [
+            "TX"
+          ],
+          "county_name": "Jim Wells"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1380592",
+          "states": [
+            "TX"
+          ],
+          "county_name": "Limestone"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1675143",
+          "states": [
+            "VA"
+          ],
+          "county_name": "Albemarle"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1738520",
+          "states": [
+            "VA"
+          ],
+          "county_name": "Danville (city)"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1493642",
+          "states": [
+            "VA"
+          ],
+          "county_name": "Fairfax"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1749323",
+          "states": [
+            "VA"
+          ],
+          "county_name": "Fauquier"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1496246",
+          "states": [
+            "VA"
+          ],
+          "county_name": "Page"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1497161",
+          "states": [
+            "VA"
+          ],
+          "county_name": "Rockbridge"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1791464",
+          "states": [
+            "VA"
+          ],
+          "county_name": "Westmoreland"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1477980",
+          "states": [
+            "VA"
+          ],
+          "county_name": "York"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1614356",
+          "states": [
+            "VI"
+          ],
+          "county_name": "St. Croix"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1459648",
+          "states": [
+            "VT"
+          ],
+          "county_name": "Windsor"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1574721",
+          "states": [
+            "WI"
+          ],
+          "county_name": "Walworth"
+        },
+        {
+          "kind": "populated_place",
+          "name": "Springfield",
+          "gnis_id": "1547219",
+          "states": [
+            "WV"
+          ],
+          "county_name": "Hampshire"
+        }
+      ],
+      "notes": [],
+      "sources": [
+        {
+          "source": "usgs_nhd_waterbody",
+          "url": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?where=UPPER%28gnis_name%29%3D%27SPRINGFIELD%27&outFields=gnis_id%2Cgnis_name%2Careasqkm%2Cftype&returnGeometry=true&maxAllowableOffset=0.01&geometryPrecision=3&outSR=4326&f=json",
+          "http_status": 200
+        },
+        {
+          "source": "usgs_gnis_populated_places",
+          "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_name%3D%27Springfield%27&outFields=gaz_id%2Cgaz_name%2Cstate_alpha%2Ccounty_name&returnGeometry=false&f=json",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "query": "Las Vegas, Nevada",
+      "status": "resolved",
+      "kind": "populated_place",
+      "name": "Las Vegas, NV",
+      "reason": null,
+      "county": {
+        "fips": "32003",
+        "name": "Clark County",
+        "state": "NV"
+      },
+      "counties": [
+        {
+          "fips": "32003",
+          "name": "Clark County",
+          "state": "NV"
+        }
+      ],
+      "states": [
+        "NV"
+      ],
+      "candidates": [
+        {
+          "kind": "populated_place",
+          "name": "Las Vegas",
+          "gnis_id": "847388",
+          "states": [
+            "NV"
+          ],
+          "county_name": "Clark"
+        }
+      ],
+      "notes": [
+        "County is the one the names register lists for the place; a city can extend into other counties."
+      ],
+      "sources": [
+        {
+          "source": "usgs_nhd_waterbody",
+          "url": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?where=UPPER%28gnis_name%29%3D%27LAS+VEGAS%27&outFields=gnis_id%2Cgnis_name%2Careasqkm%2Cftype&returnGeometry=true&maxAllowableOffset=0.01&geometryPrecision=3&outSR=4326&f=json",
+          "http_status": 200
+        },
+        {
+          "source": "usgs_gnis_populated_places",
+          "url": "https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?where=gaz_name%3D%27Las+Vegas%27+AND+state_alpha%3D%27NV%27&outFields=gaz_id%2Cgaz_name%2Cstate_alpha%2Ccounty_name&returnGeometry=false&f=json",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=BASENAME%3D%27Clark%27+AND+STATE%3D%2732%27&outFields=GEOID%2CNAME%2CSTATE&returnGeometry=false&f=json",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "query": "Clark County, Nevada",
+      "status": "resolved",
+      "kind": "county",
+      "name": "Clark County, NV",
+      "reason": null,
+      "county": {
+        "fips": "32003",
+        "name": "Clark County",
+        "state": "NV"
+      },
+      "counties": [
+        {
+          "fips": "32003",
+          "name": "Clark County",
+          "state": "NV"
+        }
+      ],
+      "states": [
+        "NV"
+      ],
+      "candidates": [
+        {
+          "fips": "32003",
+          "name": "Clark County",
+          "state": "NV"
+        }
+      ],
+      "notes": [],
+      "sources": [
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=NAME%3D%27Clark+County%27+AND+STATE%3D%2732%27&outFields=GEOID%2CNAME%2CSTATE&returnGeometry=false&f=json",
+          "http_status": 200
+        }
+      ]
+    },
+    {
+      "query": "Chesapeake Bay, Maryland",
+      "status": "resolved",
+      "kind": "waterbody",
+      "name": "Chesapeake Bay",
+      "reason": null,
+      "county": null,
+      "counties": [
+        {
+          "fips": "24003",
+          "name": "Anne Arundel County",
+          "state": "MD"
+        },
+        {
+          "fips": "24005",
+          "name": "Baltimore County",
+          "state": "MD"
+        },
+        {
+          "fips": "24009",
+          "name": "Calvert County",
+          "state": "MD"
+        },
+        {
+          "fips": "24015",
+          "name": "Cecil County",
+          "state": "MD"
+        },
+        {
+          "fips": "24019",
+          "name": "Dorchester County",
+          "state": "MD"
+        },
+        {
+          "fips": "24025",
+          "name": "Harford County",
+          "state": "MD"
+        },
+        {
+          "fips": "24029",
+          "name": "Kent County",
+          "state": "MD"
+        },
+        {
+          "fips": "24035",
+          "name": "Queen Anne's County",
+          "state": "MD"
+        },
+        {
+          "fips": "24037",
+          "name": "St. Mary's County",
+          "state": "MD"
+        },
+        {
+          "fips": "24039",
+          "name": "Somerset County",
+          "state": "MD"
+        },
+        {
+          "fips": "24041",
+          "name": "Talbot County",
+          "state": "MD"
+        },
+        {
+          "fips": "24045",
+          "name": "Wicomico County",
+          "state": "MD"
+        },
+        {
+          "fips": "24510",
+          "name": "Baltimore city",
+          "state": "MD"
+        },
+        {
+          "fips": "51001",
+          "name": "Accomack County",
+          "state": "VA"
+        },
+        {
+          "fips": "51073",
+          "name": "Gloucester County",
+          "state": "VA"
+        },
+        {
+          "fips": "51103",
+          "name": "Lancaster County",
+          "state": "VA"
+        },
+        {
+          "fips": "51115",
+          "name": "Mathews County",
+          "state": "VA"
+        },
+        {
+          "fips": "51119",
+          "name": "Middlesex County",
+          "state": "VA"
+        },
+        {
+          "fips": "51131",
+          "name": "Northampton County",
+          "state": "VA"
+        },
+        {
+          "fips": "51133",
+          "name": "Northumberland County",
+          "state": "VA"
+        },
+        {
+          "fips": "51199",
+          "name": "York County",
+          "state": "VA"
+        },
+        {
+          "fips": "51650",
+          "name": "Hampton city",
+          "state": "VA"
+        },
+        {
+          "fips": "51710",
+          "name": "Norfolk city",
+          "state": "VA"
+        },
+        {
+          "fips": "51735",
+          "name": "Poquoson city",
+          "state": "VA"
+        },
+        {
+          "fips": "51810",
+          "name": "Virginia Beach city",
+          "state": "VA"
+        }
+      ],
+      "states": [
+        "MD",
+        "VA"
+      ],
+      "candidates": [
+        {
+          "kind": "waterbody",
+          "name": "Chesapeake Bay",
+          "gnis_id": "597227",
+          "mapped_area_km2": 7627.287,
+          "polygons": 7,
+          "bbox": [
+            -76.63,
+            36.908,
+            -75.637,
+            39.548
+          ],
+          "counties": [
+            {
+              "fips": "24003",
+              "name": "Anne Arundel County",
+              "state": "MD"
+            },
+            {
+              "fips": "24005",
+              "name": "Baltimore County",
+              "state": "MD"
+            },
+            {
+              "fips": "24009",
+              "name": "Calvert County",
+              "state": "MD"
+            },
+            {
+              "fips": "24015",
+              "name": "Cecil County",
+              "state": "MD"
+            },
+            {
+              "fips": "24019",
+              "name": "Dorchester County",
+              "state": "MD"
+            },
+            {
+              "fips": "24025",
+              "name": "Harford County",
+              "state": "MD"
+            },
+            {
+              "fips": "24029",
+              "name": "Kent County",
+              "state": "MD"
+            },
+            {
+              "fips": "24035",
+              "name": "Queen Anne's County",
+              "state": "MD"
+            },
+            {
+              "fips": "24037",
+              "name": "St. Mary's County",
+              "state": "MD"
+            },
+            {
+              "fips": "24039",
+              "name": "Somerset County",
+              "state": "MD"
+            },
+            {
+              "fips": "24041",
+              "name": "Talbot County",
+              "state": "MD"
+            },
+            {
+              "fips": "24045",
+              "name": "Wicomico County",
+              "state": "MD"
+            },
+            {
+              "fips": "24510",
+              "name": "Baltimore city",
+              "state": "MD"
+            },
+            {
+              "fips": "51001",
+              "name": "Accomack County",
+              "state": "VA"
+            },
+            {
+              "fips": "51073",
+              "name": "Gloucester County",
+              "state": "VA"
+            },
+            {
+              "fips": "51103",
+              "name": "Lancaster County",
+              "state": "VA"
+            },
+            {
+              "fips": "51115",
+              "name": "Mathews County",
+              "state": "VA"
+            },
+            {
+              "fips": "51119",
+              "name": "Middlesex County",
+              "state": "VA"
+            },
+            {
+              "fips": "51131",
+              "name": "Northampton County",
+              "state": "VA"
+            },
+            {
+              "fips": "51133",
+              "name": "Northumberland County",
+              "state": "VA"
+            },
+            {
+              "fips": "51199",
+              "name": "York County",
+              "state": "VA"
+            },
+            {
+              "fips": "51650",
+              "name": "Hampton city",
+              "state": "VA"
+            },
+            {
+              "fips": "51710",
+              "name": "Norfolk city",
+              "state": "VA"
+            },
+            {
+              "fips": "51735",
+              "name": "Poquoson city",
+              "state": "VA"
+            },
+            {
+              "fips": "51810",
+              "name": "Virginia Beach city",
+              "state": "VA"
+            }
+          ],
+          "states": [
+            "MD",
+            "VA"
+          ]
+        }
+      ],
+      "notes": [
+        "The water body touches 25 counties in 2 state(s); county-keyed sources need one named explicitly. No county was chosen.",
+        "mapped_area_km2 is the National Hydrography Dataset's mapped polygon area, not the current water surface."
+      ],
+      "sources": [
+        {
+          "source": "usgs_nhd_waterbody",
+          "url": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?where=UPPER%28gnis_name%29%3D%27CHESAPEAKE+BAY%27&outFields=gnis_id%2Cgnis_name%2Careasqkm%2Cftype&returnGeometry=true&maxAllowableOffset=0.01&geometryPrecision=3&outSR=4326&f=json",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        },
+        {
+          "source": "census_tigerweb_counties",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+          "http_status": 200
+        }
+      ]
+    }
+  ]
+}

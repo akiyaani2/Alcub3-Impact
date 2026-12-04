@@ -33,7 +33,7 @@ jobs:
       - name: Install BasinKit
         run: |
           python -m pip install --upgrade pip
-          pip install -e "waterwatch[dev]" numpy
+          pip install -e "waterwatch[dev]" numpy scipy
       - name: Run tests
         run: pytest -q waterwatch/tests
       - name: Compile toolkit and observatory scripts
@@ -43,7 +43,7 @@ jobs:
           tmpdir="$(mktemp -d)"
           cat > "$tmpdir/search.json" <<'JSON'
           {
-            "region": "Lake Mead, Nevada",
+            "region": "Lake Mead, Nevada / Arizona",
             "region_slug": "lake-mead",
             "bbox": [-114.9, 36.0, -114.6, 36.3],
             "date_range": ["2025-01-01", "2026-04-28"],

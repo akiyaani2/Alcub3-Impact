@@ -38,15 +38,34 @@ from waterwatch.core import WaterIntel
 # Added to the six reference locations so the run covers the Southeast coast, an
 # estuary, the Gulf coast and an irrigated valley as well.
 EXTRA_LOCATIONS = [
-    {"id": "miami-fl", "name": "Miami, Florida", "lat": 25.7617, "lon": -80.1918},
+    {
+        "id": "miami-fl",
+        "name": "Miami, Florida",
+        "lat": 25.7617,
+        "lon": -80.1918,
+        "expected_county_fips": "12086",
+    },
     {
         "id": "chesapeake-bay-md",
         "name": "Chesapeake Bay (Annapolis), Maryland",
         "lat": 38.9784,
         "lon": -76.4922,
+        "expected_county_fips": "24003",
     },
-    {"id": "new-orleans-la", "name": "New Orleans, Louisiana", "lat": 29.9511, "lon": -90.0715},
-    {"id": "fresno-ca", "name": "Fresno, California", "lat": 36.7378, "lon": -119.7871},
+    {
+        "id": "new-orleans-la",
+        "name": "New Orleans, Louisiana",
+        "lat": 29.9511,
+        "lon": -90.0715,
+        "expected_county_fips": "22071",
+    },
+    {
+        "id": "fresno-ca",
+        "name": "Fresno, California",
+        "lat": 36.7378,
+        "lon": -119.7871,
+        "expected_county_fips": "06019",
+    },
 ]
 
 # source -> (component it feeds, whether the component's score depends on it)
@@ -229,11 +248,23 @@ def audit_location(location: dict, *, timeout: float) -> dict:
     components["composite"] = {
         "outcome": "scored" if scored_overall else "abstained",
         "score_input": score.get("overall_score"),
-        "label": score.get("grade"),
-        "reasons": (score.get("abstention") or {}).get("details", []),
+        "label": None,
+        "reasons": (score.get("abstention") or {}).get("details")
+        or [(score.get("composite_withheld") or {}).get("reason", "composite withheld")],
     }
 
     quality = pulse["quality"]
+    observed_county = (details["quality"].get("census_county_lookup") or {}).get("county") or (
+        details["climate"].get("census_county_lookup") or {}
+    ).get("county")
+    expected = location.get("expected_county_fips")
+    if expected and observed_county and observed_county.get("fips") != expected:
+        # The 2026-12-03 run labelled a point "Lake Mead, Nevada" that the Census placed
+        # in Mohave County, Arizona. A label and its county must agree or the run fails.
+        violations.append(
+            f"{location['id']}: labelled for county {expected} but the point is in "
+            f"{observed_county.get('name')} ({observed_county.get('fips')})"
+        )
     return {
         "id": location["id"],
         "name": location["name"],
@@ -339,7 +370,11 @@ def render_markdown(report: dict) -> str:
                     component(r["components"]["flood"]),
                     component(r["components"]["composite"])
                     if r["components"]["composite"]["outcome"] == "scored"
-                    else "**abstained**",
+                    else (
+                        "withheld (unvalidated)"
+                        if any("withheld" in x for x in r["components"]["composite"]["reasons"])
+                        else "**abstained**"
+                    ),
                 )
             ) + " |"
         )
@@ -448,11 +483,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=None, help="audit only the first N locations")
     parser.add_argument("--pause", type=float, default=1.0, help="seconds between locations")
     parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent)
+    parser.add_argument(
+        "--locations",
+        type=Path,
+        help="JSON file {\"locations\": [{id, name, lat, lon, expected_county_fips}]} to audit "
+        "instead of the reference set",
+    )
+    parser.add_argument("--stem", help="output file stem (default live-connector-audit-<date>)")
     args = parser.parse_args(argv)
 
-    locations = [
-        {k: loc[k] for k in ("id", "name", "lat", "lon")} for loc in load_reference_locations()
-    ] + EXTRA_LOCATIONS
+    keys = ("id", "name", "lat", "lon", "expected_county_fips")
+    if args.locations:
+        chosen = json.loads(args.locations.read_text())["locations"]
+        extra = []
+    else:
+        chosen, extra = load_reference_locations(), EXTRA_LOCATIONS
+    locations = [{k: loc[k] for k in keys if k in loc} for loc in chosen] + extra
     if args.limit is not None:
         locations = locations[: args.limit]
 
@@ -467,7 +513,7 @@ def main(argv: list[str] | None = None) -> int:
         parts = ", ".join(f"{k}={v['outcome']}" for k, v in result["components"].items())
         print(f"    {result['elapsed_s']} s  {parts}", file=sys.stderr, flush=True)
 
-    stem = f"live-connector-audit-{generated_at.date().isoformat()}"
+    stem = args.stem or f"live-connector-audit-{generated_at.date().isoformat()}"
     report = {
         "toolkit": "BasinKit",
         "audit": "live_connector_audit",

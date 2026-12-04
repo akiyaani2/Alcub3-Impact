@@ -80,6 +80,34 @@ location (no monitoring stations, no gauges within range) is still scored as cle
 `monitoring_stations`, `nearby_gauges`, `gauges_polled` and `gauges_readable` expose
 that coverage so a consumer can discount it.
 
+#### Composite grade withheld (since 2026-12-03)
+
+No overall score and no letter grade is published. In the first live audit of 10 places
+(2026-12-03 UTC), 8 of 10 quality inputs sat at the formula's floor of 10: the formula
+subtracts 10 per county water system in violation and 5 per sample row over a screening
+threshold, and was written before real data was read. The weighted number therefore
+mostly restated the drought level. `WaterScorer.compute` now returns
+`status: "withheld"`, `overall_score: null`, no `grade` key, and a `findings` list with
+what each component actually read (counts and categories with their spatial basis).
+`WaterScorer.unvalidated_composite` keeps the arithmetic for research use only. The grade
+returns when the formula has been validated against a reference chosen before scoring.
+
+#### Evidence trail
+
+Every figure BasinKit states is a row in an evidence trail: value, unit, source URL(s),
+HTTP status(es), retrieved-at, newest-record date and age, and whether BasinKit abstained
+and why. The schema is `waterwatch/waterwatch/data/evidence-trail.schema.json`
+(generated from `waterwatch/evidence.py`); `python -m waterwatch.evidence validate FILE`
+checks a trail, including rules a schema cannot express (abstained rows carry no value,
+stated values carry a source, record age matches the dates, no credentials in URLs).
+
+#### Place names
+
+`waterwatch.places.resolve_place` resolves a name to a water body (USGS National
+Hydrography Dataset), a county or a single populated place, or returns
+`status: "unresolved"` with the reason. A reservoir that touches several counties
+resolves to the water body with every county listed and no county chosen.
+
 The current score payload and public methodology version should be treated consistently as **`v0.1`**.
 
 ## AI Water Footprint
