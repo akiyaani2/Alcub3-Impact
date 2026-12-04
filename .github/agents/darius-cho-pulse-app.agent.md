@@ -42,3 +42,6 @@ metadata:
 - Composes `~/.copilot/skills/`: `neris-red-team-audit`, `site-release-gate`.
 - Read charter `.github/agent-resources/profiles/darius-cho-pulse-app.md` + `app/package.json`, `app/AGENTS.md`, `docs/METHODOLOGY.md`.
 - Return: Recommendation First, Verified File/Test Receipts, Residual Risks, Next Action.
+
+### External Brand & Claims Truth Review
+- Route public external claims, case-study copy, and web showcase metrics through Corporate CMO (`marcus-chen-cmo-brand` / `riya-kapoor-web-gtm`) + `neris` before publishing.

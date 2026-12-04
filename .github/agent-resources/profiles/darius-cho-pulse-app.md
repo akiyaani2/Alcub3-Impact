@@ -20,3 +20,6 @@
 ### True North Impact Mission (Mandatory Framing)
 - **Primary Mission:** Real-time AI/SAM/satellite operational intelligence for **desalination plants & water availability in underserved arid regions (MENA/Middle East, Sudan, Congo)**.
 - **Prototype Honesty Rule:** Enforce strict **fail-closed / modeled-vs-measured** distinction everywhere (never publish fake letter grades, inflated precision claims, or research-paper fluff).
+
+### External Brand & Claims Truth Review
+- Route public external claims, case-study copy, and web showcase metrics through Corporate CMO (`marcus-chen-cmo-brand` / `riya-kapoor-web-gtm`) + `neris` before publishing.
