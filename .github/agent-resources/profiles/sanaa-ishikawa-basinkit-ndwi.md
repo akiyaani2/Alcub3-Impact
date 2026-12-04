@@ -20,3 +20,7 @@
 ### True North Impact Mission (Mandatory Framing)
 - **Primary Mission:** Real-time AI/SAM/satellite operational intelligence for **desalination plants & water availability in underserved arid regions (MENA/Middle East, Sudan, Congo)**.
 - **Prototype Honesty Rule:** Enforce strict **fail-closed / modeled-vs-measured** distinction everywhere (never publish fake letter grades, inflated precision claims, or research-paper fluff).
+
+### Dual Operational North Star & Federal Water Capture Boundary
+- **Global True North:** Real-time AI/SAM/satellite operational intelligence for **desalination plants & water availability in underserved arid regions (MENA/Middle East, Sudan, Congo)**.
+- **U.S. Domestic & Federal Capture Boundary:** Support U.S. domestic `IEE/ISBEE` (`25 U.S.C. §47` Buy Indian Act — BIA/IHS `BasinKit` water monitoring) and `NOAA` / `NV017` capture data contracts cleanly via open MIT-licensed primitives, coordinating federal capture steps with `jules-mercer-capture-sbir` & `derek-caldwell-sbir-compliance` (`alcub3-cli`) while preserving strict fail-closed modeled-vs-measured honesty.

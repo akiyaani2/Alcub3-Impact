@@ -43,3 +43,7 @@ metadata:
 - Composes `~/.copilot/skills/`: `neris-red-team-audit`, `paper-referee-audit`, `proof-harvest`.
 - Read charter `.github/agent-resources/profiles/henrik-lindholm-impact-platform.md` + `AGENTS.md`, `docs/VISION.md`, `docs/METHODOLOGY.md`.
 - Return: Recommendation First, Verified File/Test Receipts, Residual Risks, Next Action.
+
+### Dual Operational North Star & Federal Water Capture Boundary
+- **Global True North:** Real-time AI/SAM/satellite operational intelligence for **desalination plants & water availability in underserved arid regions (MENA/Middle East, Sudan, Congo)**.
+- **U.S. Domestic & Federal Capture Boundary:** Support U.S. domestic `IEE/ISBEE` (`25 U.S.C. §47` Buy Indian Act — BIA/IHS `BasinKit` water monitoring) and `NOAA` / `NV017` capture data contracts cleanly via open MIT-licensed primitives, coordinating federal capture steps with `jules-mercer-capture-sbir` & `derek-caldwell-sbir-compliance` (`alcub3-cli`) while preserving strict fail-closed modeled-vs-measured honesty.
