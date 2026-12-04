@@ -1,0 +1,1678 @@
+{
+  "schema": "basinkit.evidence-trail",
+  "schema_version": "0.1",
+  "generated_at": "2026-12-04T03:16:56+00:00",
+  "generator": {
+    "tool": "waterwatch.brief",
+    "inputs": [
+      "pulse-audit.json",
+      "lake-mead-s2-water-extent.json",
+      "place-resolution record"
+    ]
+  },
+  "places": [
+    {
+      "place_id": "clark-county-nv",
+      "name": "Clark County, Nevada (Lake Mead area)",
+      "lat": 36.1,
+      "lon": -114.8,
+      "county_fips": "32003",
+      "county_name": "Clark County",
+      "extra": {
+        "started_at": "2026-12-04T03:16:56+00:00",
+        "elapsed_s": 3.982,
+        "invariant_violations": []
+      }
+    },
+    {
+      "place_id": "lake-mead",
+      "name": "Lake Mead (reservoir, Nevada / Arizona)",
+      "lat": null,
+      "lon": null,
+      "county_fips": null,
+      "county_name": null,
+      "extra": {
+        "kind": "waterbody",
+        "limits": [
+          "Not validated against a reference area; NDWI > 0 is a convention, not a calibration.",
+          "No cloud, cloud-shadow or terrain-shadow mask. Low-sun November scenes have deep canyon shadows, which NDWI can misread in either direction.",
+          "Cloud cover is the catalogue's whole-tile figure, not measured inside the window.",
+          "The window cuts the Colorado River east of Pearce Ferry and includes about 3 km of river below Hoover Dam.",
+          "The minimum-size rule was chosen after looking at the first mask: the lake classifies as several pieces because the shadowed canyon at The Narrows (between Boulder Basin and Virgin Basin) does not classify as water, so a 'largest piece' rule dropped Boulder Basin. Water in such shadowed reaches is missing from both figures.",
+          "Two dates only. A difference between them is not a trend.",
+          "Overlapping tiles are processed separately upstream and differ slightly; the mosaic order is fixed so the result is repeatable, not because one tile is better."
+        ],
+        "method": {
+          "index": "NDWI (McFeeters) = (B03 - B08) / (B03 + B08)",
+          "water_rule": "NDWI > 0.0",
+          "reflectance": "surface reflectance, Sentinel-2 L2A, DN * 0.0001 (offset already applied)",
+          "pixel_m": 10.0,
+          "crs": "EPSG:32611",
+          "window_utm": [
+            689700,
+            3984900,
+            775000,
+            4050400
+          ],
+          "window_note": "UTM zone 11N rectangle, roughly 114.89 W to 113.93 W and 35.97 N to 36.58 N. West edge excludes Lake Las Vegas; south edge is about 3 km below Hoover Dam; east edge is just east of Pearce Ferry, so the Colorado River upstream of there is cut off.",
+          "mosaic_rule": "tiles are placed in the listed order; the first tile with data wins",
+          "area_rule": "pixel count x 100 m2, corrected per column for UTM scale distortion",
+          "headline": "large_water_bodies = water pixels in 8-connected groups of at least 1.0 km2; all_water also counts every smaller group"
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "row_id": "clark-county-nv/source/census_county_lookup",
+      "place_id": "clark-county-nv",
+      "kind": "source",
+      "figure": "parsed_records",
+      "label": null,
+      "value": 2,
+      "unit": "records",
+      "source_id": "census_county_lookup",
+      "source_urls": [
+        "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-114.8&y=36.1&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+        "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-114.8&y=36.1&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json"
+      ],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [],
+      "spatial_basis": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "component": "quality, drought",
+        "feeds_score": true,
+        "requests": 2,
+        "transport_errors": [],
+        "latency_s": 0.357,
+        "bytes": 1416,
+        "outcome": "read",
+        "details": [
+          {
+            "records": 1,
+            "newest_observation": null,
+            "county": {
+              "fips": "32003",
+              "name": "Clark County",
+              "state_fips": "32"
+            }
+          },
+          {
+            "records": 1,
+            "newest_observation": null,
+            "county": {
+              "fips": "32003",
+              "name": "Clark County",
+              "state_fips": "32"
+            }
+          }
+        ],
+        "reason": null,
+        "parsed_records": 2,
+        "request_log": [
+          {
+            "client": "quality",
+            "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-114.8&y=36.1&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+            "http_status": 200,
+            "latency_s": 0.178,
+            "bytes": 708,
+            "transport_error": null,
+            "seq": 1
+          },
+          {
+            "client": "climate",
+            "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-114.8&y=36.1&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+            "http_status": 200,
+            "latency_s": 0.179,
+            "bytes": 708,
+            "transport_error": null,
+            "seq": 5
+          }
+        ]
+      }
+    },
+    {
+      "row_id": "clark-county-nv/source/usgs_wqp_stations",
+      "place_id": "clark-county-nv",
+      "kind": "source",
+      "figure": "parsed_records",
+      "label": null,
+      "value": 589,
+      "unit": "records",
+      "source_id": "usgs_wqp_stations",
+      "source_urls": [
+        "https://www.waterqualitydata.us/data/Station/search?lat=36.1&long=-114.8&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [],
+      "spatial_basis": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "component": "quality",
+        "feeds_score": false,
+        "requests": 1,
+        "transport_errors": [],
+        "latency_s": 0.674,
+        "bytes": 371892,
+        "outcome": "read",
+        "details": {
+          "records": 589,
+          "newest_observation": null
+        },
+        "reason": null,
+        "parsed_records": 589,
+        "request_log": [
+          {
+            "client": "quality",
+            "url": "https://www.waterqualitydata.us/data/Station/search?lat=36.1&long=-114.8&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+            "http_status": 200,
+            "latency_s": 0.674,
+            "bytes": 371892,
+            "transport_error": null,
+            "seq": 0
+          }
+        ]
+      }
+    },
+    {
+      "row_id": "clark-county-nv/source/usgs_wqp_results",
+      "place_id": "clark-county-nv",
+      "kind": "source",
+      "figure": "parsed_records",
+      "label": null,
+      "value": 0,
+      "unit": "records",
+      "source_id": "usgs_wqp_results",
+      "source_urls": [
+        "https://www.waterqualitydata.us/data/Result/search?lat=36.1&long=-114.8&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [],
+      "spatial_basis": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "component": "quality",
+        "feeds_score": true,
+        "requests": 1,
+        "transport_errors": [],
+        "latency_s": 0.498,
+        "bytes": 1754,
+        "outcome": "read",
+        "details": {
+          "records": 0,
+          "newest_observation": null,
+          "oldest_observation": null,
+          "requested_since": "01-01-2024"
+        },
+        "reason": null,
+        "parsed_records": 0,
+        "request_log": [
+          {
+            "client": "quality",
+            "url": "https://www.waterqualitydata.us/data/Result/search?lat=36.1&long=-114.8&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+            "http_status": 200,
+            "latency_s": 0.498,
+            "bytes": 1754,
+            "transport_error": null,
+            "seq": 4
+          }
+        ]
+      }
+    },
+    {
+      "row_id": "clark-county-nv/source/epa_echo_violations",
+      "place_id": "clark-county-nv",
+      "kind": "source",
+      "figure": "parsed_records",
+      "label": null,
+      "value": 46,
+      "unit": "records",
+      "source_id": "epa_echo_violations",
+      "source_urls": [
+        "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=32003&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+        "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=149&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1"
+      ],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [],
+      "spatial_basis": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "component": "quality",
+        "feeds_score": true,
+        "requests": 2,
+        "transport_errors": [],
+        "latency_s": 0.652,
+        "bytes": 17574,
+        "outcome": "read",
+        "details": {
+          "records": 46,
+          "newest_observation": null,
+          "county_fips": "32003",
+          "county_name": "Clark County",
+          "system_scope": "active community water systems (CWS) serving the county",
+          "systems_checked": 46,
+          "systems_with_current_violation": 7,
+          "echo_version": "SDWA v2020-02-05 1500"
+        },
+        "reason": null,
+        "parsed_records": 46,
+        "request_log": [
+          {
+            "client": "quality",
+            "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=32003&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+            "http_status": 200,
+            "latency_s": 0.392,
+            "bytes": 248,
+            "transport_error": null,
+            "seq": 2
+          },
+          {
+            "client": "quality",
+            "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=149&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+            "http_status": 200,
+            "latency_s": 0.26,
+            "bytes": 17326,
+            "transport_error": null,
+            "seq": 3
+          }
+        ]
+      }
+    },
+    {
+      "row_id": "clark-county-nv/source/usdm_drought",
+      "place_id": "clark-county-nv",
+      "kind": "source",
+      "figure": "parsed_records",
+      "label": null,
+      "value": 4,
+      "unit": "records",
+      "source_id": "usdm_drought",
+      "source_urls": [
+        "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=32003&startdate=11%2F13%2F2026&enddate=12%2F4%2F2026&statisticsType=1"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-01",
+      "record_age_days": 3.14,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [],
+      "spatial_basis": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "component": "drought",
+        "feeds_score": true,
+        "requests": 1,
+        "transport_errors": [],
+        "latency_s": 1.243,
+        "bytes": 962,
+        "outcome": "read",
+        "details": {
+          "records": 4,
+          "newest_observation": "2026-12-01",
+          "county_fips": "32003",
+          "county_name": "Clark County"
+        },
+        "reason": null,
+        "parsed_records": 4,
+        "request_log": [
+          {
+            "client": "climate",
+            "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=32003&startdate=11%2F13%2F2026&enddate=12%2F4%2F2026&statisticsType=1",
+            "http_status": 200,
+            "latency_s": 1.243,
+            "bytes": 962,
+            "transport_error": null,
+            "seq": 6
+          }
+        ]
+      }
+    },
+    {
+      "row_id": "clark-county-nv/source/noaa_nwps_gauges",
+      "place_id": "clark-county-nv",
+      "kind": "source",
+      "figure": "parsed_records",
+      "label": null,
+      "value": 12,
+      "unit": "records",
+      "source_id": "noaa_nwps_gauges",
+      "source_urls": [
+        "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-115.69684&bbox.ymin=35.37536&bbox.xmax=-113.90316&bbox.ymax=36.82464&srid=EPSG_4326"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [],
+      "spatial_basis": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "component": "flood",
+        "feeds_score": true,
+        "requests": 1,
+        "transport_errors": [],
+        "latency_s": 0.236,
+        "bytes": 13248,
+        "outcome": "read",
+        "details": {
+          "records": 12,
+          "newest_observation": null,
+          "listed_in_bounding_box": 13,
+          "radius_miles": 50.0
+        },
+        "reason": null,
+        "parsed_records": 12,
+        "request_log": [
+          {
+            "client": "climate",
+            "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-115.69684&bbox.ymin=35.37536&bbox.xmax=-113.90316&bbox.ymax=36.82464&srid=EPSG_4326",
+            "http_status": 200,
+            "latency_s": 0.236,
+            "bytes": 13248,
+            "transport_error": null,
+            "seq": 7
+          }
+        ]
+      }
+    },
+    {
+      "row_id": "clark-county-nv/source/noaa_nwps_gauge_status",
+      "place_id": "clark-county-nv",
+      "kind": "source",
+      "figure": "parsed_records",
+      "label": null,
+      "value": 2,
+      "unit": "records",
+      "source_id": "noaa_nwps_gauge_status",
+      "source_urls": [
+        "https://api.water.noaa.gov/nwps/v1/gauges/MUDN2",
+        "https://api.water.noaa.gov/nwps/v1/gauges/MOAN2"
+      ],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-04T02:40:00Z",
+      "record_age_days": 0.03,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [],
+      "spatial_basis": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "component": "flood",
+        "feeds_score": true,
+        "requests": 2,
+        "transport_errors": [],
+        "latency_s": 0.303,
+        "bytes": 29602,
+        "outcome": "read",
+        "details": {
+          "records": 2,
+          "newest_observation": "2026-12-04T02:40:00Z",
+          "oldest_observation": "2026-12-04T02:15:00Z"
+        },
+        "reason": null,
+        "parsed_records": 2,
+        "request_log": [
+          {
+            "client": "climate",
+            "url": "https://api.water.noaa.gov/nwps/v1/gauges/MUDN2",
+            "http_status": 200,
+            "latency_s": 0.15,
+            "bytes": 19350,
+            "transport_error": null,
+            "seq": 8
+          },
+          {
+            "client": "climate",
+            "url": "https://api.water.noaa.gov/nwps/v1/gauges/MOAN2",
+            "http_status": 200,
+            "latency_s": 0.153,
+            "bytes": 10252,
+            "transport_error": null,
+            "seq": 9
+          }
+        ]
+      }
+    },
+    {
+      "row_id": "clark-county-nv/figure/county",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "county",
+      "label": "Clark County",
+      "value": "32003",
+      "unit": "county FIPS",
+      "source_id": "census_county_lookup",
+      "source_urls": [
+        "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-114.8&y=36.1&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+        "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-114.8&y=36.1&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json"
+      ],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/census_county_lookup"
+      ],
+      "spatial_basis": "county containing the point",
+      "evidence_tag": "Bounded",
+      "extra": {
+        "county": {
+          "fips": "32003",
+          "name": "Clark County",
+          "state_fips": "32"
+        }
+      }
+    },
+    {
+      "row_id": "clark-county-nv/figure/monitoring_stations",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "monitoring_stations",
+      "label": null,
+      "value": 589,
+      "unit": "stations",
+      "source_id": "usgs_wqp_stations",
+      "source_urls": [
+        "https://www.waterqualitydata.us/data/Station/search?lat=36.1&long=-114.8&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/usgs_wqp_stations"
+      ],
+      "spatial_basis": "within the search radius of the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/systems_checked",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "systems_checked",
+      "label": null,
+      "value": 46,
+      "unit": "active community water systems",
+      "source_id": "epa_echo_violations",
+      "source_urls": [
+        "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=32003&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+        "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=149&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1"
+      ],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/epa_echo_violations"
+      ],
+      "spatial_basis": "systems serving the county containing the point, not one utility",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/systems_with_current_violation",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "systems_with_current_violation",
+      "label": null,
+      "value": 7,
+      "unit": "active community water systems",
+      "source_id": "epa_echo_violations",
+      "source_urls": [
+        "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=32003&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+        "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=149&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1"
+      ],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/epa_echo_violations"
+      ],
+      "spatial_basis": "systems serving the county containing the point, not one utility",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/results_screened",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "results_screened",
+      "label": null,
+      "value": 0,
+      "unit": "sample result rows",
+      "source_id": "usgs_wqp_results",
+      "source_urls": [
+        "https://www.waterqualitydata.us/data/Result/search?lat=36.1&long=-114.8&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/usgs_wqp_results"
+      ],
+      "spatial_basis": "ambient-water samples within the search radius of the point, not tap water",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/results_exceeding_screening_threshold",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "results_exceeding_screening_threshold",
+      "label": null,
+      "value": 0,
+      "unit": "sample result rows",
+      "source_id": "usgs_wqp_results",
+      "source_urls": [
+        "https://www.waterqualitydata.us/data/Result/search?lat=36.1&long=-114.8&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/usgs_wqp_results"
+      ],
+      "spatial_basis": "ambient-water samples within the search radius of the point, not tap water",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/pfas_risk",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "pfas_risk",
+      "label": null,
+      "value": "no_data",
+      "unit": null,
+      "source_id": "usgs_wqp_results",
+      "source_urls": [
+        "https://www.waterqualitydata.us/data/Result/search?lat=36.1&long=-114.8&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/usgs_wqp_results"
+      ],
+      "spatial_basis": "ambient-water samples within the search radius of the point, not tap water",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/drought_map_date",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "drought_map_date",
+      "label": null,
+      "value": "2026-12-01",
+      "unit": null,
+      "source_id": "usdm_drought",
+      "source_urls": [
+        "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=32003&startdate=11%2F13%2F2026&enddate=12%2F4%2F2026&statisticsType=1"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-01",
+      "record_age_days": 3.14,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/usdm_drought"
+      ],
+      "spatial_basis": "county containing the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/drought_area_percent.none",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "drought_area_percent.none",
+      "label": "none",
+      "value": 100.0,
+      "unit": "percent of county area at this level or worse",
+      "source_id": "usdm_drought",
+      "source_urls": [
+        "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=32003&startdate=11%2F13%2F2026&enddate=12%2F4%2F2026&statisticsType=1"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-01",
+      "record_age_days": 3.14,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/usdm_drought"
+      ],
+      "spatial_basis": "county containing the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/drought_area_percent.d0",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "drought_area_percent.d0",
+      "label": "d0",
+      "value": 0.0,
+      "unit": "percent of county area at this level or worse",
+      "source_id": "usdm_drought",
+      "source_urls": [
+        "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=32003&startdate=11%2F13%2F2026&enddate=12%2F4%2F2026&statisticsType=1"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-01",
+      "record_age_days": 3.14,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/usdm_drought"
+      ],
+      "spatial_basis": "county containing the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/drought_area_percent.d1",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "drought_area_percent.d1",
+      "label": "d1",
+      "value": 0.0,
+      "unit": "percent of county area at this level or worse",
+      "source_id": "usdm_drought",
+      "source_urls": [
+        "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=32003&startdate=11%2F13%2F2026&enddate=12%2F4%2F2026&statisticsType=1"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-01",
+      "record_age_days": 3.14,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/usdm_drought"
+      ],
+      "spatial_basis": "county containing the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/drought_area_percent.d2",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "drought_area_percent.d2",
+      "label": "d2",
+      "value": 0.0,
+      "unit": "percent of county area at this level or worse",
+      "source_id": "usdm_drought",
+      "source_urls": [
+        "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=32003&startdate=11%2F13%2F2026&enddate=12%2F4%2F2026&statisticsType=1"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-01",
+      "record_age_days": 3.14,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/usdm_drought"
+      ],
+      "spatial_basis": "county containing the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/drought_area_percent.d3",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "drought_area_percent.d3",
+      "label": "d3",
+      "value": 0.0,
+      "unit": "percent of county area at this level or worse",
+      "source_id": "usdm_drought",
+      "source_urls": [
+        "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=32003&startdate=11%2F13%2F2026&enddate=12%2F4%2F2026&statisticsType=1"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-01",
+      "record_age_days": 3.14,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/usdm_drought"
+      ],
+      "spatial_basis": "county containing the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/drought_area_percent.d4",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "drought_area_percent.d4",
+      "label": "d4",
+      "value": 0.0,
+      "unit": "percent of county area at this level or worse",
+      "source_id": "usdm_drought",
+      "source_urls": [
+        "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=32003&startdate=11%2F13%2F2026&enddate=12%2F4%2F2026&statisticsType=1"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-01",
+      "record_age_days": 3.14,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/usdm_drought"
+      ],
+      "spatial_basis": "county containing the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/nearby_gauges",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "nearby_gauges",
+      "label": null,
+      "value": 12,
+      "unit": "gauges",
+      "source_id": "noaa_nwps_gauges",
+      "source_urls": [
+        "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-115.69684&bbox.ymin=35.37536&bbox.xmax=-113.90316&bbox.ymax=36.82464&srid=EPSG_4326"
+      ],
+      "http_statuses": [
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/noaa_nwps_gauges"
+      ],
+      "spatial_basis": "within 50 miles of the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/gauges_polled",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "gauges_polled",
+      "label": null,
+      "value": 2,
+      "unit": "gauges",
+      "source_id": "noaa_nwps_gauge_status",
+      "source_urls": [
+        "https://api.water.noaa.gov/nwps/v1/gauges/MUDN2",
+        "https://api.water.noaa.gov/nwps/v1/gauges/MOAN2"
+      ],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-04T02:40:00Z",
+      "record_age_days": 0.03,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/noaa_nwps_gauge_status"
+      ],
+      "spatial_basis": "nearest gauges within 50 miles of the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/gauges_readable",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "gauges_readable",
+      "label": null,
+      "value": 2,
+      "unit": "gauges",
+      "source_id": "noaa_nwps_gauge_status",
+      "source_urls": [
+        "https://api.water.noaa.gov/nwps/v1/gauges/MUDN2",
+        "https://api.water.noaa.gov/nwps/v1/gauges/MOAN2"
+      ],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-04T02:40:00Z",
+      "record_age_days": 0.03,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/noaa_nwps_gauge_status"
+      ],
+      "spatial_basis": "nearest gauges within 50 miles of the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/figure/gauge_failures",
+      "place_id": "clark-county-nv",
+      "kind": "figure",
+      "figure": "gauge_failures",
+      "label": null,
+      "value": [],
+      "unit": "gauges",
+      "source_id": "noaa_nwps_gauge_status",
+      "source_urls": [
+        "https://api.water.noaa.gov/nwps/v1/gauges/MUDN2",
+        "https://api.water.noaa.gov/nwps/v1/gauges/MOAN2"
+      ],
+      "http_statuses": [
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": "2026-12-04T02:40:00Z",
+      "record_age_days": 0.03,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/noaa_nwps_gauge_status"
+      ],
+      "spatial_basis": "nearest gauges within 50 miles of the point",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "clark-county-nv/component/quality",
+      "place_id": "clark-county-nv",
+      "kind": "component",
+      "figure": "quality_score_input",
+      "label": "poor",
+      "value": 10,
+      "unit": "0-100, higher is better (unvalidated formula)",
+      "source_id": null,
+      "source_urls": [],
+      "http_statuses": [],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/epa_echo_violations",
+        "clark-county-nv/source/usgs_wqp_results"
+      ],
+      "spatial_basis": null,
+      "evidence_tag": "Prototype",
+      "extra": {
+        "component": {
+          "outcome": "scored",
+          "score_input": 10,
+          "label": "poor",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "row_id": "clark-county-nv/component/drought",
+      "place_id": "clark-county-nv",
+      "kind": "component",
+      "figure": "drought_score_input",
+      "label": "None",
+      "value": 0,
+      "unit": "US Drought Monitor level 0-5, higher is worse",
+      "source_id": null,
+      "source_urls": [],
+      "http_statuses": [],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/census_county_lookup",
+        "clark-county-nv/source/usdm_drought"
+      ],
+      "spatial_basis": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "component": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "None",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "row_id": "clark-county-nv/component/flood",
+      "place_id": "clark-county-nv",
+      "kind": "component",
+      "figure": "flood_score_input",
+      "label": "normal",
+      "value": 0,
+      "unit": "0-100, higher is worse",
+      "source_id": null,
+      "source_urls": [],
+      "http_statuses": [],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "clark-county-nv/source/noaa_nwps_gauges",
+        "clark-county-nv/source/noaa_nwps_gauge_status"
+      ],
+      "spatial_basis": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "component": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "normal",
+          "reasons": []
+        }
+      }
+    },
+    {
+      "row_id": "clark-county-nv/component/composite",
+      "place_id": "clark-county-nv",
+      "kind": "composite",
+      "figure": "composite_score_input",
+      "label": null,
+      "value": null,
+      "unit": "0-100 (unvalidated composite; not shown in briefs)",
+      "source_id": null,
+      "source_urls": [],
+      "http_statuses": [],
+      "retrieved_at": "2026-12-04T03:16:56+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": true,
+      "abstain_reason": "composite: withheld, formula not validated (8 of 10 quality inputs sat at the formula floor in the 2026-12-03 audit); see component findings",
+      "derived_from": [
+        "clark-county-nv/component/quality",
+        "clark-county-nv/component/drought",
+        "clark-county-nv/component/flood"
+      ],
+      "spatial_basis": null,
+      "evidence_tag": "Unavailable",
+      "extra": {
+        "component": {
+          "outcome": "abstained",
+          "score_input": null,
+          "label": null,
+          "reasons": [
+            "composite: withheld, formula not validated (8 of 10 quality inputs sat at the formula floor in the 2026-12-03 audit); see component findings"
+          ]
+        }
+      }
+    },
+    {
+      "place_id": "lake-mead",
+      "kind": "measurement",
+      "label": null,
+      "source_id": "sentinel2_l2a_earth_search",
+      "source_urls": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQA_20251107_1_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2025/11/S2A_11SQA_20251107_1_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2025/11/S2A_11SQA_20251107_1_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPA_20251107_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2025/11/S2A_11SPA_20251107_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2025/11/S2A_11SPA_20251107_0_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQV_20251107_1_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2025/11/S2A_11SQV_20251107_1_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2025/11/S2A_11SQV_20251107_1_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPV_20251107_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2025/11/S2A_11SPV_20251107_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2025/11/S2A_11SPV_20251107_0_L2A/B08.tif"
+      ],
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:08:50+00:00",
+      "observed_at": "2025-11-07T18:34:25.599000Z",
+      "record_age_days": 391.36,
+      "derived_from": [],
+      "spatial_basis": "fixed EPSG:32611 window [689700, 3984900, 775000, 4050400] (UTM zone 11N rectangle, roughly 114.89 W to 113.93 W and 35.97 N to 36.58 N. West edge excludes Lake Las Vegas; south edge is about 3 km below Hoover Dam; east edge is just east of Pearce Ferry, so the Colorado River upstream of there is cut off.)",
+      "row_id": "lake-mead/measurement/water_area_km2/2025-11-07",
+      "figure": "water_area_km2",
+      "unit": "km2",
+      "value": 294.9917,
+      "abstained": false,
+      "abstain_reason": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "rule": "large_water_bodies = water pixels in 8-connected groups of at least 1.0 km2; all_water also counts every smaller group",
+        "detail": {
+          "pixels": 2951297,
+          "nominal_km2": 295.1297,
+          "km2": 294.9917,
+          "min_body_km2": 1.0,
+          "bodies": 3,
+          "body_nominal_km2": [
+            199.358,
+            93.7509,
+            2.0208
+          ]
+        },
+        "mask_sha256": "ef62d049b5846ad4c5af41d2f82c4b9f0a44363f6eedb9c191d90b0fe43d992f",
+        "water_rule": "NDWI > 0.0"
+      }
+    },
+    {
+      "place_id": "lake-mead",
+      "kind": "measurement",
+      "label": null,
+      "source_id": "sentinel2_l2a_earth_search",
+      "source_urls": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQA_20251107_1_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2025/11/S2A_11SQA_20251107_1_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2025/11/S2A_11SQA_20251107_1_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPA_20251107_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2025/11/S2A_11SPA_20251107_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2025/11/S2A_11SPA_20251107_0_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQV_20251107_1_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2025/11/S2A_11SQV_20251107_1_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2025/11/S2A_11SQV_20251107_1_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPV_20251107_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2025/11/S2A_11SPV_20251107_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2025/11/S2A_11SPV_20251107_0_L2A/B08.tif"
+      ],
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:08:50+00:00",
+      "observed_at": "2025-11-07T18:34:25.599000Z",
+      "record_age_days": 391.36,
+      "derived_from": [],
+      "spatial_basis": "fixed EPSG:32611 window [689700, 3984900, 775000, 4050400] (UTM zone 11N rectangle, roughly 114.89 W to 113.93 W and 35.97 N to 36.58 N. West edge excludes Lake Las Vegas; south edge is about 3 km below Hoover Dam; east edge is just east of Pearce Ferry, so the Colorado River upstream of there is cut off.)",
+      "row_id": "lake-mead/measurement/all_water_km2/2025-11-07",
+      "figure": "all_water_km2",
+      "unit": "km2",
+      "value": 304.1618,
+      "abstained": false,
+      "abstain_reason": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "detail": {
+          "pixels": 3043035,
+          "nominal_km2": 304.3035,
+          "km2": 304.1618
+        }
+      }
+    },
+    {
+      "place_id": "lake-mead",
+      "kind": "measurement",
+      "label": null,
+      "source_id": "sentinel2_l2a_earth_search",
+      "source_urls": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQA_20251107_1_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2025/11/S2A_11SQA_20251107_1_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2025/11/S2A_11SQA_20251107_1_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPA_20251107_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2025/11/S2A_11SPA_20251107_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2025/11/S2A_11SPA_20251107_0_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQV_20251107_1_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2025/11/S2A_11SQV_20251107_1_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2025/11/S2A_11SQV_20251107_1_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPV_20251107_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2025/11/S2A_11SPV_20251107_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2025/11/S2A_11SPV_20251107_0_L2A/B08.tif"
+      ],
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:08:50+00:00",
+      "observed_at": "2025-11-07T18:34:25.599000Z",
+      "record_age_days": 391.36,
+      "derived_from": [],
+      "spatial_basis": "fixed EPSG:32611 window [689700, 3984900, 775000, 4050400] (UTM zone 11N rectangle, roughly 114.89 W to 113.93 W and 35.97 N to 36.58 N. West edge excludes Lake Las Vegas; south edge is about 3 km below Hoover Dam; east edge is just east of Pearce Ferry, so the Colorado River upstream of there is cut off.)",
+      "row_id": "lake-mead/measurement/scene_cloud_cover_max_percent/2025-11-07",
+      "figure": "scene_cloud_cover_max_percent",
+      "unit": "percent of each whole tile",
+      "value": 0.1198,
+      "abstained": false,
+      "abstain_reason": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "max": 0.1198,
+        "by_item": {
+          "S2A_11SQA_20251107_1_L2A": 0.0614,
+          "S2A_11SPA_20251107_0_L2A": 0.1198,
+          "S2A_11SQV_20251107_1_L2A": 0.0518,
+          "S2A_11SPV_20251107_0_L2A": 0.0482
+        },
+        "basis": "catalogue eo:cloud_cover for each whole 110 km tile, not for the window; no cloud mask was applied"
+      }
+    },
+    {
+      "place_id": "lake-mead",
+      "kind": "measurement",
+      "label": null,
+      "source_id": "sentinel2_l2a_earth_search",
+      "source_urls": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQA_20261112_2_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2026/11/S2A_11SQA_20261112_2_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2026/11/S2A_11SQA_20261112_2_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPA_20261112_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2026/11/S2A_11SPA_20261112_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2026/11/S2A_11SPA_20261112_0_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQV_20261112_2_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2026/11/S2A_11SQV_20261112_2_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2026/11/S2A_11SQV_20261112_2_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPV_20261112_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2026/11/S2A_11SPV_20261112_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2026/11/S2A_11SPV_20261112_0_L2A/B08.tif"
+      ],
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:09:27+00:00",
+      "observed_at": "2026-11-12T18:34:15.004000Z",
+      "record_age_days": 21.36,
+      "derived_from": [],
+      "spatial_basis": "fixed EPSG:32611 window [689700, 3984900, 775000, 4050400] (UTM zone 11N rectangle, roughly 114.89 W to 113.93 W and 35.97 N to 36.58 N. West edge excludes Lake Las Vegas; south edge is about 3 km below Hoover Dam; east edge is just east of Pearce Ferry, so the Colorado River upstream of there is cut off.)",
+      "row_id": "lake-mead/measurement/water_area_km2/2026-11-12",
+      "figure": "water_area_km2",
+      "unit": "km2",
+      "value": 266.9018,
+      "abstained": false,
+      "abstain_reason": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "rule": "large_water_bodies = water pixels in 8-connected groups of at least 1.0 km2; all_water also counts every smaller group",
+        "detail": {
+          "pixels": 2670233,
+          "nominal_km2": 267.0233,
+          "km2": 266.9018,
+          "min_body_km2": 1.0,
+          "bodies": 2,
+          "body_nominal_km2": [
+            177.8024,
+            89.2209
+          ]
+        },
+        "mask_sha256": "1b022527eed189d3043b8562fa33cc98a6481243b5bba4b058eb406861f6770c",
+        "water_rule": "NDWI > 0.0"
+      }
+    },
+    {
+      "place_id": "lake-mead",
+      "kind": "measurement",
+      "label": null,
+      "source_id": "sentinel2_l2a_earth_search",
+      "source_urls": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQA_20261112_2_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2026/11/S2A_11SQA_20261112_2_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2026/11/S2A_11SQA_20261112_2_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPA_20261112_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2026/11/S2A_11SPA_20261112_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2026/11/S2A_11SPA_20261112_0_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQV_20261112_2_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2026/11/S2A_11SQV_20261112_2_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2026/11/S2A_11SQV_20261112_2_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPV_20261112_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2026/11/S2A_11SPV_20261112_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2026/11/S2A_11SPV_20261112_0_L2A/B08.tif"
+      ],
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:09:27+00:00",
+      "observed_at": "2026-11-12T18:34:15.004000Z",
+      "record_age_days": 21.36,
+      "derived_from": [],
+      "spatial_basis": "fixed EPSG:32611 window [689700, 3984900, 775000, 4050400] (UTM zone 11N rectangle, roughly 114.89 W to 113.93 W and 35.97 N to 36.58 N. West edge excludes Lake Las Vegas; south edge is about 3 km below Hoover Dam; east edge is just east of Pearce Ferry, so the Colorado River upstream of there is cut off.)",
+      "row_id": "lake-mead/measurement/all_water_km2/2026-11-12",
+      "figure": "all_water_km2",
+      "unit": "km2",
+      "value": 278.7129,
+      "abstained": false,
+      "abstain_reason": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "detail": {
+          "pixels": 2788390,
+          "nominal_km2": 278.839,
+          "km2": 278.7129
+        }
+      }
+    },
+    {
+      "place_id": "lake-mead",
+      "kind": "measurement",
+      "label": null,
+      "source_id": "sentinel2_l2a_earth_search",
+      "source_urls": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQA_20261112_2_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2026/11/S2A_11SQA_20261112_2_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2026/11/S2A_11SQA_20261112_2_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPA_20261112_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2026/11/S2A_11SPA_20261112_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2026/11/S2A_11SPA_20261112_0_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQV_20261112_2_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2026/11/S2A_11SQV_20261112_2_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2026/11/S2A_11SQV_20261112_2_L2A/B08.tif",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPV_20261112_0_L2A",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2026/11/S2A_11SPV_20261112_0_L2A/B03.tif",
+        "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2026/11/S2A_11SPV_20261112_0_L2A/B08.tif"
+      ],
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:09:27+00:00",
+      "observed_at": "2026-11-12T18:34:15.004000Z",
+      "record_age_days": 21.36,
+      "derived_from": [],
+      "spatial_basis": "fixed EPSG:32611 window [689700, 3984900, 775000, 4050400] (UTM zone 11N rectangle, roughly 114.89 W to 113.93 W and 35.97 N to 36.58 N. West edge excludes Lake Las Vegas; south edge is about 3 km below Hoover Dam; east edge is just east of Pearce Ferry, so the Colorado River upstream of there is cut off.)",
+      "row_id": "lake-mead/measurement/scene_cloud_cover_max_percent/2026-11-12",
+      "figure": "scene_cloud_cover_max_percent",
+      "unit": "percent of each whole tile",
+      "value": 0.423,
+      "abstained": false,
+      "abstain_reason": null,
+      "evidence_tag": "Bounded",
+      "extra": {
+        "max": 0.423,
+        "by_item": {
+          "S2A_11SQA_20261112_2_L2A": 0.0511,
+          "S2A_11SPA_20261112_0_L2A": 0.423,
+          "S2A_11SQV_20261112_2_L2A": 0.0399,
+          "S2A_11SPV_20261112_0_L2A": 0.3254
+        },
+        "basis": "catalogue eo:cloud_cover for each whole 110 km tile, not for the window; no cloud mask was applied"
+      }
+    },
+    {
+      "row_id": "lake-mead/measurement/water_area_change_km2",
+      "place_id": "lake-mead",
+      "kind": "measurement",
+      "figure": "water_area_change_km2",
+      "label": "2025-11-07 to 2026-11-12",
+      "value": -28.0899,
+      "unit": "km2",
+      "source_id": "sentinel2_l2a_earth_search",
+      "source_urls": [],
+      "http_statuses": [],
+      "retrieved_at": "2026-12-04T03:09:27+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "lake-mead/measurement/water_area_km2/2025-11-07",
+        "lake-mead/measurement/water_area_km2/2026-11-12"
+      ],
+      "spatial_basis": "fixed EPSG:32611 window [689700, 3984900, 775000, 4050400] (UTM zone 11N rectangle, roughly 114.89 W to 113.93 W and 35.97 N to 36.58 N. West edge excludes Lake Las Vegas; south edge is about 3 km below Hoover Dam; east edge is just east of Pearce Ferry, so the Colorado River upstream of there is cut off.)",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "row_id": "lake-mead/measurement/water_area_change_percent",
+      "place_id": "lake-mead",
+      "kind": "measurement",
+      "figure": "water_area_change_percent",
+      "label": "2025-11-07 to 2026-11-12",
+      "value": -9.52,
+      "unit": "percent",
+      "source_id": "sentinel2_l2a_earth_search",
+      "source_urls": [],
+      "http_statuses": [],
+      "retrieved_at": "2026-12-04T03:09:27+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [
+        "lake-mead/measurement/water_area_km2/2025-11-07",
+        "lake-mead/measurement/water_area_km2/2026-11-12"
+      ],
+      "spatial_basis": "fixed EPSG:32611 window [689700, 3984900, 775000, 4050400] (UTM zone 11N rectangle, roughly 114.89 W to 113.93 W and 35.97 N to 36.58 N. West edge excludes Lake Las Vegas; south edge is about 3 km below Hoover Dam; east edge is just east of Pearce Ferry, so the Colorado River upstream of there is cut off.)",
+      "evidence_tag": "Bounded",
+      "extra": {}
+    },
+    {
+      "place_id": "lake-mead",
+      "kind": "figure",
+      "source_id": "usgs_nhd_and_census_tigerweb",
+      "source_urls": [
+        "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?where=UPPER%28gnis_name%29%3D%27LAKE+MEAD%27&outFields=gnis_id%2Cgnis_name%2Careasqkm%2Cftype&returnGeometry=true&maxAllowableOffset=0.01&geometryPrecision=3&outSR=4326&f=json",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query"
+      ],
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:13:30+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [],
+      "evidence_tag": "Bounded",
+      "row_id": "lake-mead/figure/place_resolution",
+      "figure": "place_resolution",
+      "label": "Lake Mead, Nevada",
+      "value": "waterbody: Lake Mead",
+      "unit": null,
+      "spatial_basis": "named feature in the USGS National Hydrography Dataset",
+      "extra": {
+        "notes": [
+          "The water body touches 2 counties in 2 state(s); county-keyed sources need one named explicitly. No county was chosen.",
+          "mapped_area_km2 is the National Hydrography Dataset's mapped polygon area, not the current water surface."
+        ]
+      }
+    },
+    {
+      "place_id": "lake-mead",
+      "kind": "figure",
+      "source_id": "usgs_nhd_and_census_tigerweb",
+      "source_urls": [
+        "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?where=UPPER%28gnis_name%29%3D%27LAKE+MEAD%27&outFields=gnis_id%2Cgnis_name%2Careasqkm%2Cftype&returnGeometry=true&maxAllowableOffset=0.01&geometryPrecision=3&outSR=4326&f=json",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query",
+        "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query"
+      ],
+      "http_statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "retrieved_at": "2026-12-04T03:13:30+00:00",
+      "observed_at": null,
+      "record_age_days": null,
+      "abstained": false,
+      "abstain_reason": null,
+      "derived_from": [],
+      "evidence_tag": "Bounded",
+      "row_id": "lake-mead/figure/counties_touched",
+      "figure": "counties_touched",
+      "label": "Lake Mead, Nevada",
+      "value": [
+        "Mohave County, AZ (04015)",
+        "Clark County, NV (32003)"
+      ],
+      "unit": "counties",
+      "spatial_basis": "counties intersecting the outline generalised to about 1 km",
+      "extra": {}
+    }
+  ],
+  "extra": {
+    "audit": {
+      "toolkit": "BasinKit",
+      "audit": "live_connector_audit",
+      "generated_at": "2026-12-04T03:16:56+00:00",
+      "timeout_s": 60.0,
+      "python_version": "3.12.15",
+      "httpx_version": "0.29.0",
+      "json_file": "pulse-audit.json",
+      "locations": 1,
+      "summary": {
+        "census_county_lookup": {
+          "locations": 1,
+          "read": 1,
+          "failed": 0,
+          "not_called": 0,
+          "median_latency_s": 0.357,
+          "max_latency_s": 0.357,
+          "total_bytes": 1416,
+          "min_staleness_days": null,
+          "max_staleness_days": null,
+          "failure_reasons": []
+        },
+        "usgs_wqp_stations": {
+          "locations": 1,
+          "read": 1,
+          "failed": 0,
+          "not_called": 0,
+          "median_latency_s": 0.674,
+          "max_latency_s": 0.674,
+          "total_bytes": 371892,
+          "min_staleness_days": null,
+          "max_staleness_days": null,
+          "failure_reasons": []
+        },
+        "usgs_wqp_results": {
+          "locations": 1,
+          "read": 1,
+          "failed": 0,
+          "not_called": 0,
+          "median_latency_s": 0.498,
+          "max_latency_s": 0.498,
+          "total_bytes": 1754,
+          "min_staleness_days": null,
+          "max_staleness_days": null,
+          "failure_reasons": []
+        },
+        "epa_echo_violations": {
+          "locations": 1,
+          "read": 1,
+          "failed": 0,
+          "not_called": 0,
+          "median_latency_s": 0.652,
+          "max_latency_s": 0.652,
+          "total_bytes": 17574,
+          "min_staleness_days": null,
+          "max_staleness_days": null,
+          "failure_reasons": []
+        },
+        "usdm_drought": {
+          "locations": 1,
+          "read": 1,
+          "failed": 0,
+          "not_called": 0,
+          "median_latency_s": 1.243,
+          "max_latency_s": 1.243,
+          "total_bytes": 962,
+          "min_staleness_days": 3.14,
+          "max_staleness_days": 3.14,
+          "failure_reasons": []
+        },
+        "noaa_nwps_gauges": {
+          "locations": 1,
+          "read": 1,
+          "failed": 0,
+          "not_called": 0,
+          "median_latency_s": 0.236,
+          "max_latency_s": 0.236,
+          "total_bytes": 13248,
+          "min_staleness_days": null,
+          "max_staleness_days": null,
+          "failure_reasons": []
+        },
+        "noaa_nwps_gauge_status": {
+          "locations": 1,
+          "read": 1,
+          "failed": 0,
+          "not_called": 0,
+          "median_latency_s": 0.303,
+          "max_latency_s": 0.303,
+          "total_bytes": 29602,
+          "min_staleness_days": 0.03,
+          "max_staleness_days": 0.03,
+          "failure_reasons": []
+        }
+      },
+      "invariant_violations": []
+    }
+  }
+}

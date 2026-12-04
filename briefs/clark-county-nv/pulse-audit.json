@@ -1,0 +1,435 @@
+{
+  "toolkit": "BasinKit",
+  "audit": "live_connector_audit",
+  "generated_at": "2026-12-04T03:16:56+00:00",
+  "timeout_s": 60.0,
+  "python_version": "3.12.15",
+  "httpx_version": "0.29.0",
+  "json_file": "pulse-audit.json",
+  "locations": 1,
+  "summary": {
+    "census_county_lookup": {
+      "locations": 1,
+      "read": 1,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 0.357,
+      "max_latency_s": 0.357,
+      "total_bytes": 1416,
+      "min_staleness_days": null,
+      "max_staleness_days": null,
+      "failure_reasons": []
+    },
+    "usgs_wqp_stations": {
+      "locations": 1,
+      "read": 1,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 0.674,
+      "max_latency_s": 0.674,
+      "total_bytes": 371892,
+      "min_staleness_days": null,
+      "max_staleness_days": null,
+      "failure_reasons": []
+    },
+    "usgs_wqp_results": {
+      "locations": 1,
+      "read": 1,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 0.498,
+      "max_latency_s": 0.498,
+      "total_bytes": 1754,
+      "min_staleness_days": null,
+      "max_staleness_days": null,
+      "failure_reasons": []
+    },
+    "epa_echo_violations": {
+      "locations": 1,
+      "read": 1,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 0.652,
+      "max_latency_s": 0.652,
+      "total_bytes": 17574,
+      "min_staleness_days": null,
+      "max_staleness_days": null,
+      "failure_reasons": []
+    },
+    "usdm_drought": {
+      "locations": 1,
+      "read": 1,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 1.243,
+      "max_latency_s": 1.243,
+      "total_bytes": 962,
+      "min_staleness_days": 3.14,
+      "max_staleness_days": 3.14,
+      "failure_reasons": []
+    },
+    "noaa_nwps_gauges": {
+      "locations": 1,
+      "read": 1,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 0.236,
+      "max_latency_s": 0.236,
+      "total_bytes": 13248,
+      "min_staleness_days": null,
+      "max_staleness_days": null,
+      "failure_reasons": []
+    },
+    "noaa_nwps_gauge_status": {
+      "locations": 1,
+      "read": 1,
+      "failed": 0,
+      "not_called": 0,
+      "median_latency_s": 0.303,
+      "max_latency_s": 0.303,
+      "total_bytes": 29602,
+      "min_staleness_days": 0.03,
+      "max_staleness_days": 0.03,
+      "failure_reasons": []
+    }
+  },
+  "invariant_violations": [],
+  "results": [
+    {
+      "id": "clark-county-nv",
+      "name": "Clark County, Nevada (Lake Mead area)",
+      "lat": 36.1,
+      "lon": -114.8,
+      "started_at": "2026-12-04T03:16:56+00:00",
+      "elapsed_s": 3.982,
+      "components": {
+        "quality": {
+          "outcome": "scored",
+          "score_input": 10,
+          "label": "poor",
+          "reasons": []
+        },
+        "drought": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "None",
+          "reasons": []
+        },
+        "flood": {
+          "outcome": "scored",
+          "score_input": 0,
+          "label": "normal",
+          "reasons": []
+        },
+        "composite": {
+          "outcome": "abstained",
+          "score_input": null,
+          "label": null,
+          "reasons": [
+            "composite: withheld, formula not validated (8 of 10 quality inputs sat at the formula floor in the 2026-12-03 audit); see component findings"
+          ]
+        }
+      },
+      "sources": {
+        "census_county_lookup": {
+          "source": "census_county_lookup",
+          "component": "quality, drought",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.357,
+          "bytes": 1416,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": [
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "32003",
+                "name": "Clark County",
+                "state_fips": "32"
+              }
+            },
+            {
+              "records": 1,
+              "newest_observation": null,
+              "county": {
+                "fips": "32003",
+                "name": "Clark County",
+                "state_fips": "32"
+              }
+            }
+          ]
+        },
+        "usgs_wqp_stations": {
+          "source": "usgs_wqp_stations",
+          "component": "quality",
+          "feeds_score": false,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.674,
+          "bytes": 371892,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 589,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 589,
+            "newest_observation": null
+          }
+        },
+        "usgs_wqp_results": {
+          "source": "usgs_wqp_results",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.498,
+          "bytes": 1754,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 0,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 0,
+            "newest_observation": null,
+            "oldest_observation": null,
+            "requested_since": "01-01-2024"
+          }
+        },
+        "epa_echo_violations": {
+          "source": "epa_echo_violations",
+          "component": "quality",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.652,
+          "bytes": 17574,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 46,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 46,
+            "newest_observation": null,
+            "county_fips": "32003",
+            "county_name": "Clark County",
+            "system_scope": "active community water systems (CWS) serving the county",
+            "systems_checked": 46,
+            "systems_with_current_violation": 7,
+            "echo_version": "SDWA v2020-02-05 1500"
+          }
+        },
+        "usdm_drought": {
+          "source": "usdm_drought",
+          "component": "drought",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 1.243,
+          "bytes": 962,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 4,
+          "newest_observation": "2026-12-01",
+          "staleness_days": 3.14,
+          "details": {
+            "records": 4,
+            "newest_observation": "2026-12-01",
+            "county_fips": "32003",
+            "county_name": "Clark County"
+          }
+        },
+        "noaa_nwps_gauges": {
+          "source": "noaa_nwps_gauges",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 1,
+          "http_statuses": [
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.236,
+          "bytes": 13248,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 12,
+          "newest_observation": null,
+          "staleness_days": null,
+          "details": {
+            "records": 12,
+            "newest_observation": null,
+            "listed_in_bounding_box": 13,
+            "radius_miles": 50.0
+          }
+        },
+        "noaa_nwps_gauge_status": {
+          "source": "noaa_nwps_gauge_status",
+          "component": "flood",
+          "feeds_score": true,
+          "requests": 2,
+          "http_statuses": [
+            200,
+            200
+          ],
+          "transport_errors": [],
+          "latency_s": 0.303,
+          "bytes": 29602,
+          "outcome": "read",
+          "reason": null,
+          "parsed_records": 2,
+          "newest_observation": "2026-12-04T02:40:00Z",
+          "staleness_days": 0.03,
+          "details": {
+            "records": 2,
+            "newest_observation": "2026-12-04T02:40:00Z",
+            "oldest_observation": "2026-12-04T02:15:00Z"
+          }
+        }
+      },
+      "observed": {
+        "county": {
+          "fips": "32003",
+          "name": "Clark County",
+          "state_fips": "32"
+        },
+        "monitoring_stations": 589,
+        "systems_checked": 46,
+        "systems_with_current_violation": 7,
+        "results_screened": 0,
+        "results_exceeding_screening_threshold": 0,
+        "pfas_risk": "no_data",
+        "drought_map_date": "2026-12-01",
+        "drought_area_percent": {
+          "none": 100.0,
+          "d0": 0.0,
+          "d1": 0.0,
+          "d2": 0.0,
+          "d3": 0.0,
+          "d4": 0.0
+        },
+        "nearby_gauges": 12,
+        "gauges_polled": 2,
+        "gauges_readable": 2,
+        "gauge_failures": []
+      },
+      "requests": [
+        {
+          "client": "quality",
+          "source": "usgs_wqp_stations",
+          "url": "https://www.waterqualitydata.us/data/Station/search?lat=36.1&long=-114.8&within=25&siteType=Well%3BSpring%3BStream%3BLake%2C+Reservoir%2C+Impoundment&mimeType=geojson&sorted=no&minresults=1&providers=NWIS%3BSTORET",
+          "http_status": 200,
+          "latency_s": 0.674,
+          "bytes": 371892,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-114.8&y=36.1&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.178,
+          "bytes": 708,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_systems?output=JSON&p_fips=32003&p_act=Y&p_systyp=CWS&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57",
+          "http_status": 200,
+          "latency_s": 0.392,
+          "bytes": 248,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "epa_echo_violations",
+          "url": "https://echodata.epa.gov/echo/sdw_rest_services.get_qid?output=JSON&qid=149&qcolumns=1%2C2%2C6%2C10%2C14%2C15%2C21%2C22%2C23%2C24%2C25%2C28%2C43%2C48%2C49%2C57&pageno=1",
+          "http_status": 200,
+          "latency_s": 0.26,
+          "bytes": 17326,
+          "transport_error": null
+        },
+        {
+          "client": "quality",
+          "source": "usgs_wqp_results",
+          "url": "https://www.waterqualitydata.us/data/Result/search?lat=36.1&long=-114.8&within=10&characteristicName=Arsenic%3BLead%3BNitrate%3BPerfluorooctanesulfonate%3BPerfluorooctane+sulfonic+acid%3BPerfluorooctanesulfonate+%28PFOS%29%3BPerfluorooctanoic+acid%3BPFOA+ion%3BPerfluorooctanoate+%28anionic+form%29%3BChromium%3BUranium%3BRadium-226%3BFluoride%3BCopper&sampleMedia=Water&startDateLo=01-01-2024&mimeType=csv&sorted=no",
+          "http_status": 200,
+          "latency_s": 0.498,
+          "bytes": 1754,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "census_county_lookup",
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-114.8&y=36.1&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+          "http_status": 200,
+          "latency_s": 0.179,
+          "bytes": 708,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "usdm_drought",
+          "url": "https://usdmdataservices.unl.edu/api/CountyStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=32003&startdate=11%2F13%2F2026&enddate=12%2F4%2F2026&statisticsType=1",
+          "http_status": 200,
+          "latency_s": 1.243,
+          "bytes": 962,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauges",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges?bbox.xmin=-115.69684&bbox.ymin=35.37536&bbox.xmax=-113.90316&bbox.ymax=36.82464&srid=EPSG_4326",
+          "http_status": 200,
+          "latency_s": 0.236,
+          "bytes": 13248,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/MUDN2",
+          "http_status": 200,
+          "latency_s": 0.15,
+          "bytes": 19350,
+          "transport_error": null
+        },
+        {
+          "client": "climate",
+          "source": "noaa_nwps_gauge_status",
+          "url": "https://api.water.noaa.gov/nwps/v1/gauges/MOAN2",
+          "http_status": 200,
+          "latency_s": 0.153,
+          "bytes": 10252,
+          "transport_error": null
+        }
+      ],
+      "invariant_violations": []
+    }
+  ]
+}

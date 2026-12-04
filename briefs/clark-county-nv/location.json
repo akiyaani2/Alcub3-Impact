@@ -1,0 +1,11 @@
+{
+  "locations": [
+    {
+      "id": "clark-county-nv",
+      "name": "Clark County, Nevada (Lake Mead area)",
+      "lat": 36.1,
+      "lon": -114.8,
+      "expected_county_fips": "32003"
+    }
+  ]
+}

@@ -75,7 +75,8 @@ def _methodology_payload() -> dict[str, Any]:
                 "drought",
                 "flood",
             ],
-            "note": "This is a public trust-building score, not a final scientific standard.",
+            "note": "No overall score or letter grade is published: the composite formula is "
+            "not validated. Output carries component findings.",
         },
         "docs": {
             "methodology": "docs/METHODOLOGY.md",
