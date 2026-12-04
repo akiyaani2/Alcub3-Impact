@@ -1,5 +1,21 @@
 # Impact Observatory
 
+## What is real and what is a stand-in
+
+- **Real:** `python -m waterwatch.s2_extent` reads real Sentinel-2 L2A pixels (bands B03 and
+  B08) from public cloud-optimised files, with no login, and writes a water mask area for
+  Lake Mead on two pinned dates (`observatory/results/lake-mead-s2-water-extent.json`).
+  The area is a pixel count under a stated rule. It is not validated against a reference.
+- **Stand-in:** the four-step "Public Pipeline" below (`scripts/*.py`) still runs on
+  synthetic bands (`generate_mock_bands`, seeded random numbers) when `--mock` is used.
+  Its outputs are a demonstration of the plumbing, not measurements of any place.
+
+```bash
+pip install -e "waterwatch[satellite]"
+python -m waterwatch.s2_extent --config observatory/regions/lake-mead-s2.json \
+    --out /tmp/s2 --check observatory/results/lake-mead-s2-water-extent.json
+```
+
 Impact Observatory is the Labs-facing proof surface inside ALCUB3 Impact.
 
 This folder contains reproducible satellite and geospatial workflows for public demos, early monitoring, and inspectable water-intelligence experiments.
