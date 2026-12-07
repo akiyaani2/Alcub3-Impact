@@ -1,0 +1,53 @@
+name: "Copilot Setup Steps"
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: app/package-lock.json
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: waterwatch/pyproject.toml
+
+      - name: Install web dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Verify web lint
+        working-directory: app
+        run: npm run lint
+
+      - name: Install BasinKit Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "waterwatch[dev]"
+
+      - name: Verify BasinKit tests and observatory compile
+        run: |
+          pytest -q waterwatch/tests
+          python -m compileall waterwatch/waterwatch observatory/scripts
