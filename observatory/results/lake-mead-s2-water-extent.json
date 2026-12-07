@@ -1,0 +1,357 @@
+{
+  "product": "sentinel2_ndwi_water_extent",
+  "evidence_tag": "Bounded",
+  "region_id": "lake-mead",
+  "name": "Lake Mead (reservoir, Nevada / Arizona)",
+  "method": {
+    "index": "NDWI (McFeeters) = (B03 - B08) / (B03 + B08)",
+    "water_rule": "NDWI > 0.0",
+    "reflectance": "surface reflectance, Sentinel-2 L2A, DN * 0.0001 (offset already applied)",
+    "pixel_m": 10.0,
+    "crs": "EPSG:32611",
+    "window_utm": [
+      689700,
+      3984900,
+      775000,
+      4050400
+    ],
+    "window_note": "UTM zone 11N rectangle, roughly 114.89 W to 113.93 W and 35.97 N to 36.58 N. West edge excludes Lake Las Vegas; south edge is about 3 km below Hoover Dam; east edge is just east of Pearce Ferry, so the Colorado River upstream of there is cut off.",
+    "mosaic_rule": "tiles are placed in the listed order; the first tile with data wins",
+    "area_rule": "pixel count x 100 m2, corrected per column for UTM scale distortion",
+    "headline": "large_water_bodies = water pixels in 8-connected groups of at least 1.0 km2; all_water also counts every smaller group"
+  },
+  "source": {
+    "catalogue": "https://earth-search.aws.element84.com/v1",
+    "collection": "sentinel-2-l2a",
+    "login_required": false
+  },
+  "limits": [
+    "Not validated against a reference area; NDWI > 0 is a convention, not a calibration.",
+    "No cloud, cloud-shadow or terrain-shadow mask. Low-sun November scenes have deep canyon shadows, which NDWI can misread in either direction.",
+    "Cloud cover is the catalogue's whole-tile figure, not measured inside the window.",
+    "The window cuts the Colorado River east of Pearce Ferry and includes about 3 km of river below Hoover Dam.",
+    "The minimum-size rule was chosen after looking at the first mask: the lake classifies as several pieces because the shadowed canyon at The Narrows (between Boulder Basin and Virgin Basin) does not classify as water, so a 'largest piece' rule dropped Boulder Basin. Water in such shadowed reaches is missing from both figures.",
+    "Two dates only. A difference between them is not a trend.",
+    "Overlapping tiles are processed separately upstream and differ slightly; the mosaic order is fixed so the result is repeatable, not because one tile is better."
+  ],
+  "dates": [
+    {
+      "date": "2025-11-07",
+      "abstained": false,
+      "abstain_reason": null,
+      "retrieved_at": "2026-12-04T03:08:50+00:00",
+      "items": [
+        {
+          "item_id": "S2A_11SQA_20251107_1_L2A",
+          "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQA_20251107_1_L2A",
+          "http_status": 200,
+          "datetime": "2025-11-07T18:34:25.599000Z",
+          "platform": "sentinel-2a",
+          "cloud_cover_percent": 0.06143,
+          "processing_baseline": "05.11",
+          "product_uri": "S2A_MSIL2A_20251107T182811_N0511_R127_T11SQA_20251107T214515.SAFE",
+          "files": {
+            "green": {
+              "band": "B03",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2025/11/S2A_11SQA_20251107_1_L2A/B03.tif",
+              "http_status": 200,
+              "etag": "\"3b1b4712a3e8b3af065bc8e8194108a8-27\"",
+              "last_modified": "Fri, 07 Nov 2025 23:08:28 GMT",
+              "file_bytes": 221157481
+            },
+            "nir": {
+              "band": "B08",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2025/11/S2A_11SQA_20251107_1_L2A/B08.tif",
+              "http_status": 200,
+              "etag": "\"76b06edc48a7b3c809cca4933469361c-29\"",
+              "last_modified": "Fri, 07 Nov 2025 23:11:57 GMT",
+              "file_bytes": 235419718
+            }
+          },
+          "window_pixels_used": 45143221
+        },
+        {
+          "item_id": "S2A_11SPA_20251107_0_L2A",
+          "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPA_20251107_0_L2A",
+          "http_status": 200,
+          "datetime": "2025-11-07T18:34:28.771000Z",
+          "platform": "sentinel-2a",
+          "cloud_cover_percent": 0.11981,
+          "processing_baseline": "05.11",
+          "product_uri": "S2A_MSIL2A_20251107T182811_N0511_R127_T11SPA_20251107T214515.SAFE",
+          "files": {
+            "green": {
+              "band": "B03",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2025/11/S2A_11SPA_20251107_0_L2A/B03.tif",
+              "http_status": 200,
+              "etag": "\"020b35b7611fb5a31974e78f2ffd9d91-27\"",
+              "last_modified": "Fri, 07 Nov 2025 23:11:20 GMT",
+              "file_bytes": 219416214
+            },
+            "nir": {
+              "band": "B08",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2025/11/S2A_11SPA_20251107_0_L2A/B08.tif",
+              "http_status": 200,
+              "etag": "\"f4e12657a8ef716cd6e6ef3691f836c1-27\"",
+              "last_modified": "Fri, 07 Nov 2025 23:15:28 GMT",
+              "file_bytes": 225322138
+            }
+          },
+          "window_pixels_used": 6172489
+        },
+        {
+          "item_id": "S2A_11SQV_20251107_1_L2A",
+          "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQV_20251107_1_L2A",
+          "http_status": 200,
+          "datetime": "2025-11-07T18:34:40.169000Z",
+          "platform": "sentinel-2a",
+          "cloud_cover_percent": 0.051778,
+          "processing_baseline": "05.11",
+          "product_uri": "S2A_MSIL2A_20251107T182811_N0511_R127_T11SQV_20251107T214515.SAFE",
+          "files": {
+            "green": {
+              "band": "B03",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2025/11/S2A_11SQV_20251107_1_L2A/B03.tif",
+              "http_status": 200,
+              "etag": "\"15e79497405d72b3d0d8feb7533f01f3-27\"",
+              "last_modified": "Fri, 07 Nov 2025 23:10:45 GMT",
+              "file_bytes": 218341759
+            },
+            "nir": {
+              "band": "B08",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2025/11/S2A_11SQV_20251107_1_L2A/B08.tif",
+              "http_status": 200,
+              "etag": "\"5e353e057400215509455d079ded91ed-27\"",
+              "last_modified": "Fri, 07 Nov 2025 23:13:01 GMT",
+              "file_bytes": 218234419
+            }
+          },
+          "window_pixels_used": 4007406
+        },
+        {
+          "item_id": "S2A_11SPV_20251107_0_L2A",
+          "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPV_20251107_0_L2A",
+          "http_status": 200,
+          "datetime": "2025-11-07T18:34:43.483000Z",
+          "platform": "sentinel-2a",
+          "cloud_cover_percent": 0.048205,
+          "processing_baseline": "05.11",
+          "product_uri": "S2A_MSIL2A_20251107T182811_N0511_R127_T11SPV_20251107T214515.SAFE",
+          "files": {
+            "green": {
+              "band": "B03",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2025/11/S2A_11SPV_20251107_0_L2A/B03.tif",
+              "http_status": 200,
+              "etag": "\"7e35cb4380933ead97d9b577943a8119-26\"",
+              "last_modified": "Fri, 07 Nov 2025 23:11:08 GMT",
+              "file_bytes": 212794062
+            },
+            "nir": {
+              "band": "B08",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2025/11/S2A_11SPV_20251107_0_L2A/B08.tif",
+              "http_status": 200,
+              "etag": "\"81d7a487265030acbf2f78d8cc3991d5-26\"",
+              "last_modified": "Fri, 07 Nov 2025 23:14:20 GMT",
+              "file_bytes": 215026185
+            }
+          },
+          "window_pixels_used": 547945
+        }
+      ],
+      "all_water": {
+        "pixels": 3043035,
+        "nominal_km2": 304.3035,
+        "km2": 304.1618
+      },
+      "large_water_bodies": {
+        "pixels": 2951297,
+        "nominal_km2": 295.1297,
+        "km2": 294.9917,
+        "min_body_km2": 1.0,
+        "bodies": 3,
+        "body_nominal_km2": [
+          199.358,
+          93.7509,
+          2.0208
+        ]
+      },
+      "water_components": 13256,
+      "window_pixels": 55871500,
+      "nodata_pixels": 439,
+      "scene_cloud_cover_percent": {
+        "max": 0.1198,
+        "by_item": {
+          "S2A_11SQA_20251107_1_L2A": 0.0614,
+          "S2A_11SPA_20251107_0_L2A": 0.1198,
+          "S2A_11SQV_20251107_1_L2A": 0.0518,
+          "S2A_11SPV_20251107_0_L2A": 0.0482
+        },
+        "basis": "catalogue eo:cloud_cover for each whole 110 km tile, not for the window; no cloud mask was applied"
+      },
+      "mask_sha256": "ef62d049b5846ad4c5af41d2f82c4b9f0a44363f6eedb9c191d90b0fe43d992f",
+      "quicklook_png": "lake-mead-s2-water-2025-11-07.png"
+    },
+    {
+      "date": "2026-11-12",
+      "abstained": false,
+      "abstain_reason": null,
+      "retrieved_at": "2026-12-04T03:09:27+00:00",
+      "items": [
+        {
+          "item_id": "S2A_11SQA_20261112_2_L2A",
+          "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQA_20261112_2_L2A",
+          "http_status": 200,
+          "datetime": "2026-11-12T18:34:15.004000Z",
+          "platform": "sentinel-2a",
+          "cloud_cover_percent": 0.051101,
+          "processing_baseline": "05.13",
+          "product_uri": "S2A_MSIL2A_20261112T182801_N0513_R127_T11SQA_20261112T231109.SAFE",
+          "files": {
+            "green": {
+              "band": "B03",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2026/11/S2A_11SQA_20261112_2_L2A/B03.tif",
+              "http_status": 200,
+              "etag": "\"946dfbaacc1081a20e83080d4bde5c6d-28\"",
+              "last_modified": "Fri, 13 Nov 2026 00:32:36 GMT",
+              "file_bytes": 232014203
+            },
+            "nir": {
+              "band": "B08",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QA/2026/11/S2A_11SQA_20261112_2_L2A/B08.tif",
+              "http_status": 200,
+              "etag": "\"4fb389a2a745fef5427db3a01106b2f0-29\"",
+              "last_modified": "Fri, 13 Nov 2026 00:34:54 GMT",
+              "file_bytes": 240607882
+            }
+          },
+          "window_pixels_used": 45143426
+        },
+        {
+          "item_id": "S2A_11SPA_20261112_0_L2A",
+          "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPA_20261112_0_L2A",
+          "http_status": 200,
+          "datetime": "2026-11-12T18:34:18.179000Z",
+          "platform": "sentinel-2a",
+          "cloud_cover_percent": 0.423001,
+          "processing_baseline": "05.13",
+          "product_uri": "S2A_MSIL2A_20261112T182801_N0513_R127_T11SPA_20261112T231109.SAFE",
+          "files": {
+            "green": {
+              "band": "B03",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2026/11/S2A_11SPA_20261112_0_L2A/B03.tif",
+              "http_status": 200,
+              "etag": "\"c68f5b895fc2a1c3aff1e11ae9b24090-28\"",
+              "last_modified": "Fri, 13 Nov 2026 00:32:37 GMT",
+              "file_bytes": 232728947
+            },
+            "nir": {
+              "band": "B08",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PA/2026/11/S2A_11SPA_20261112_0_L2A/B08.tif",
+              "http_status": 200,
+              "etag": "\"ac586b4c25cd3026d60ff352a272e125-29\"",
+              "last_modified": "Fri, 13 Nov 2026 00:34:58 GMT",
+              "file_bytes": 238049189
+            }
+          },
+          "window_pixels_used": 6172469
+        },
+        {
+          "item_id": "S2A_11SQV_20261112_2_L2A",
+          "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SQV_20261112_2_L2A",
+          "http_status": 200,
+          "datetime": "2026-11-12T18:34:29.572000Z",
+          "platform": "sentinel-2a",
+          "cloud_cover_percent": 0.039851,
+          "processing_baseline": "05.13",
+          "product_uri": "S2A_MSIL2A_20261112T182801_N0513_R127_T11SQV_20261112T231109.SAFE",
+          "files": {
+            "green": {
+              "band": "B03",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2026/11/S2A_11SQV_20261112_2_L2A/B03.tif",
+              "http_status": 200,
+              "etag": "\"59f54ac13ac051ba22d16a00c4253c20-28\"",
+              "last_modified": "Fri, 13 Nov 2026 00:36:09 GMT",
+              "file_bytes": 229273177
+            },
+            "nir": {
+              "band": "B08",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/QV/2026/11/S2A_11SQV_20261112_2_L2A/B08.tif",
+              "http_status": 200,
+              "etag": "\"c08cff18d71df24546528d684482b5b7-29\"",
+              "last_modified": "Fri, 13 Nov 2026 00:38:39 GMT",
+              "file_bytes": 235054766
+            }
+          },
+          "window_pixels_used": 4007299
+        },
+        {
+          "item_id": "S2A_11SPV_20261112_0_L2A",
+          "item_url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_11SPV_20261112_0_L2A",
+          "http_status": 200,
+          "datetime": "2026-11-12T18:34:32.887000Z",
+          "platform": "sentinel-2a",
+          "cloud_cover_percent": 0.325371,
+          "processing_baseline": "05.13",
+          "product_uri": "S2A_MSIL2A_20261112T182801_N0513_R127_T11SPV_20261112T231109.SAFE",
+          "files": {
+            "green": {
+              "band": "B03",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2026/11/S2A_11SPV_20261112_0_L2A/B03.tif",
+              "http_status": 200,
+              "etag": "\"7b580b61d29dc3522a882c2ba374b2fb-28\"",
+              "last_modified": "Fri, 13 Nov 2026 00:32:18 GMT",
+              "file_bytes": 227256061
+            },
+            "nir": {
+              "band": "B08",
+              "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/S/PV/2026/11/S2A_11SPV_20261112_0_L2A/B08.tif",
+              "http_status": 200,
+              "etag": "\"4ce8eb702a8ea99afc6cc226489350d4-28\"",
+              "last_modified": "Fri, 13 Nov 2026 00:34:31 GMT",
+              "file_bytes": 231636953
+            }
+          },
+          "window_pixels_used": 547926
+        }
+      ],
+      "all_water": {
+        "pixels": 2788390,
+        "nominal_km2": 278.839,
+        "km2": 278.7129
+      },
+      "large_water_bodies": {
+        "pixels": 2670233,
+        "nominal_km2": 267.0233,
+        "km2": 266.9018,
+        "min_body_km2": 1.0,
+        "bodies": 2,
+        "body_nominal_km2": [
+          177.8024,
+          89.2209
+        ]
+      },
+      "water_components": 14489,
+      "window_pixels": 55871500,
+      "nodata_pixels": 380,
+      "scene_cloud_cover_percent": {
+        "max": 0.423,
+        "by_item": {
+          "S2A_11SQA_20261112_2_L2A": 0.0511,
+          "S2A_11SPA_20261112_0_L2A": 0.423,
+          "S2A_11SQV_20261112_2_L2A": 0.0399,
+          "S2A_11SPV_20261112_0_L2A": 0.3254
+        },
+        "basis": "catalogue eo:cloud_cover for each whole 110 km tile, not for the window; no cloud mask was applied"
+      },
+      "mask_sha256": "1b022527eed189d3043b8562fa33cc98a6481243b5bba4b058eb406861f6770c",
+      "quicklook_png": "lake-mead-s2-water-2026-11-12.png"
+    }
+  ],
+  "change": {
+    "from": "2025-11-07",
+    "to": "2026-11-12",
+    "large_water_bodies_km2": -28.0899,
+    "large_water_bodies_percent": -9.52,
+    "abstained": false
+  }
+}

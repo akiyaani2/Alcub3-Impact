@@ -35,37 +35,42 @@ export default function ObservatoryPage() {
 
       <section className="impact-section">
         <div className="impact-section-head">
-          <div className="impact-section-label">01 / Preview Regions</div>
-          <h2 className="impact-section-title">Regional signals worth watching.</h2>
+          <div className="impact-section-label">01 / Preview Regions (Illustrative)</div>
+          <h2 className="impact-section-title">Regional baseline targets worth watching.</h2>
+          <p className="impact-section-copy">
+            Illustrative baseline targets from the mock NDWI pipeline — not live Sentinel-2 raster
+            measurements. Live satellite-derived area deltas will replace these sample cards once
+            automated Copernicus raster ingestion is bound to the public feed.
+          </p>
         </div>
         <div className="impact-grid-2">
           <RegionCard
             name="Lake Mead, Nevada"
             status="shrinking"
             change={-12.4}
-            period="Jan 2025 - Apr 2026"
-            description="Continued drought-driven decline in North America's largest reservoir."
+            period="Illustrative sample · Jan 2025 - Apr 2026"
+            description="Illustrative baseline target for drought-driven decline in North America's largest reservoir."
           />
           <RegionCard
             name="Gaza Aquifer, Palestine"
             status="critical"
             change={-8.2}
-            period="Jan 2025 - Apr 2026"
-            description="Groundwater depletion accelerated by infrastructure damage and overextraction."
+            period="Illustrative sample · Jan 2025 - Apr 2026"
+            description="Illustrative baseline target for groundwater depletion under infrastructure stress and overextraction."
           />
           <RegionCard
             name="Lake Chad, Sahel"
             status="shrinking"
             change={-3.1}
-            period="Jan 2025 - Apr 2026"
-            description="Continued long-term shrinkage affecting 30M+ people across 4 countries."
+            period="Illustrative sample · Jan 2025 - Apr 2026"
+            description="Illustrative baseline target for long-term basin contraction affecting 30M+ people across 4 countries."
           />
           <RegionCard
             name="Central Valley, California"
             status="recovering"
             change={4.7}
-            period="Jan 2025 - Apr 2026"
-            description="Groundwater levels recovering after 2024-2025 wet season."
+            period="Illustrative sample · Jan 2025 - Apr 2026"
+            description="Illustrative baseline target for wet-season surface and groundwater recovery tracking."
           />
         </div>
       </section>
@@ -197,7 +202,7 @@ function RegionCard({
       <div className="flex items-center justify-between text-xs">
         <span className="text-zinc-500">{period}</span>
         <span className={`font-mono ${changeColor}`}>
-          {changePrefix}{change}% water area
+          {changePrefix}{change}% illustrative target (mock NDWI)
         </span>
       </div>
     </div>

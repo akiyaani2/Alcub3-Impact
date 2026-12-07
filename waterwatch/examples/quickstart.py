@@ -14,9 +14,15 @@ def main() -> None:
 
     print("Phoenix Water Pulse")
     print("-------------------")
-    print(f"Overall score: {pulse['score']['overall_score']}")
-    print(f"Grade: {pulse['score']['grade']}")
-    print(f"Quality grade: {pulse['quality']['quality_grade']}")
+    # No overall score or letter grade is issued: the composite formula is not validated.
+    if pulse["score"]["status"] == "unavailable":
+        print("Component findings: unavailable")
+        for reason in pulse["score"]["abstention"]["details"]:
+            print(f"  - {reason}")
+    else:
+        for finding in pulse["score"]["findings"]:
+            of = f" of {finding['of']}" if finding["of"] is not None else ""
+            print(f"  - {finding['finding']}: {finding['value']}{of} ({finding['basis']})")
     print(f"Drought level: {pulse['drought']['drought_level']}")
     print(f"Flood status: {pulse['flood']['flood_status']}")
 

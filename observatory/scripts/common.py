@@ -17,7 +17,7 @@ OUTPUT_DIR = REPO_ROOT / "observatory" / "outputs"
 
 REGIONS = {
     "lake-mead": {
-        "name": "Lake Mead, Nevada",
+        "name": "Lake Mead, Nevada / Arizona",
         "bbox": [-114.9, 36.0, -114.6, 36.3],
         "description": "North America's largest reservoir — drought indicator",
     },

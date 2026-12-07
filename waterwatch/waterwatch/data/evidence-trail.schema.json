@@ -1,0 +1,339 @@
+{
+  "$defs": {
+    "EvidenceRow": {
+      "additionalProperties": false,
+      "properties": {
+        "row_id": {
+          "description": "Unique within the trail; briefs link to it.",
+          "minLength": 1,
+          "title": "Row Id",
+          "type": "string"
+        },
+        "place_id": {
+          "title": "Place Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "figure",
+            "component",
+            "composite",
+            "measurement"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "figure": {
+          "description": "Machine name of what is stated.",
+          "minLength": 1,
+          "title": "Figure",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Human-readable category, if any.",
+          "title": "Label"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The figure. Null when abstained.",
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Connector or catalogue name.",
+          "title": "Source Id"
+        },
+        "source_urls": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Urls",
+          "type": "array"
+        },
+        "http_statuses": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Http Statuses",
+          "type": "array"
+        },
+        "retrieved_at": {
+          "description": "UTC timestamp of the read (ISO 8601).",
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Newest record the source exposed (ISO date or timestamp).",
+          "title": "Observed At"
+        },
+        "record_age_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "retrieved_at minus observed_at, in days.",
+          "title": "Record Age Days"
+        },
+        "abstained": {
+          "title": "Abstained",
+          "type": "boolean"
+        },
+        "abstain_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Abstain Reason"
+        },
+        "derived_from": {
+          "description": "row_ids this row was computed from.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Derived From",
+          "type": "array"
+        },
+        "spatial_basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What area the figure describes (county, radius, window).",
+          "title": "Spatial Basis"
+        },
+        "evidence_tag": {
+          "enum": [
+            "Reproduced",
+            "Bounded",
+            "Prototype",
+            "Unavailable"
+          ],
+          "title": "Evidence Tag",
+          "type": "string"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "required": [
+        "row_id",
+        "place_id",
+        "kind",
+        "figure",
+        "value",
+        "retrieved_at",
+        "abstained",
+        "evidence_tag"
+      ],
+      "title": "EvidenceRow",
+      "type": "object"
+    },
+    "Place": {
+      "additionalProperties": false,
+      "properties": {
+        "place_id": {
+          "minLength": 1,
+          "title": "Place Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "maximum": 180,
+              "minimum": -180,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        },
+        "county_fips": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{5}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "County Fips"
+        },
+        "county_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "County Name"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "required": [
+        "place_id",
+        "name"
+      ],
+      "title": "Place",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "basinkit.evidence-trail",
+      "title": "Schema",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "generator": {
+      "additionalProperties": true,
+      "title": "Generator",
+      "type": "object"
+    },
+    "places": {
+      "items": {
+        "$ref": "#/$defs/Place"
+      },
+      "title": "Places",
+      "type": "array"
+    },
+    "rows": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRow"
+      },
+      "title": "Rows",
+      "type": "array"
+    },
+    "extra": {
+      "additionalProperties": true,
+      "title": "Extra",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "generated_at",
+    "generator",
+    "places",
+    "rows"
+  ],
+  "title": "BasinKit evidence trail",
+  "type": "object",
+  "$id": "basinkit.evidence-trail/0.1"
+}

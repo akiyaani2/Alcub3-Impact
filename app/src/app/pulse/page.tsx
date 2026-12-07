@@ -7,25 +7,27 @@ import { ConcernCard } from "@/components/concern-card";
 import { AccessLadder } from "@/components/access-ladder";
 
 interface WaterScore {
-  overall_score: number;
+  status?: "ok" | "unavailable";
+  unavailable_reasons?: string[];
+  overall_score: number | null;
   grade: string;
   grade_label: string;
   quality: {
-    quality_score: number;
+    quality_score: number | null;
     quality_grade: string;
     violation_count: number;
     systems_checked: number;
     pfas_risk: string;
   };
   drought: {
-    drought_level: string;
-    drought_score: number;
+    drought_level: string | null;
+    drought_score: number | null;
     description: string;
     risk: string;
   };
   flood: {
     flood_status: string;
-    flood_score: number;
+    flood_score: number | null;
     risk: string;
     nearby_gauges: number;
     alerts?: string[];
@@ -176,16 +178,28 @@ export default function PulsePage() {
             <ComponentScore
               label="Water Quality"
               score={score.quality.quality_score}
-              detail={`${score.quality.violation_count} violation(s)`}
+              detail={
+                score.quality.quality_score === null
+                  ? "Upstream quality feed unavailable"
+                  : `${score.quality.violation_count} violation(s)`
+              }
             />
             <ComponentScore
               label="Drought Risk"
-              score={Math.max(0, 100 - score.drought.drought_score * 20)}
+              score={
+                score.drought.drought_score === null
+                  ? null
+                  : Math.max(0, 100 - score.drought.drought_score * 20)
+              }
               detail={score.drought.description}
             />
             <ComponentScore
               label="Flood Risk"
-              score={Math.max(0, 100 - score.flood.flood_score)}
+              score={
+                score.flood.flood_score === null
+                  ? null
+                  : Math.max(0, 100 - score.flood.flood_score)
+              }
               detail={score.flood.flood_status.replace(/_/g, " ")}
             />
           </div>
@@ -225,7 +239,7 @@ export default function PulsePage() {
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <Detail label="Water systems" value={`${score.quality.systems_checked} active`} />
                 <Detail label="PFAS risk" value={score.quality.pfas_risk.replace(/_/g, " ")} />
-                <Detail label="Drought level" value={score.drought.drought_level} />
+                <Detail label="Drought level" value={score.drought.drought_level ?? "Unavailable"} />
                 <Detail label="Stream gauges" value={`${score.streamflow.station_count} USGS`} />
               </div>
             </div>
@@ -261,7 +275,10 @@ export default function PulsePage() {
           </div>
 
           <div className="text-center text-xs text-zinc-500 space-y-1">
-            <p>Data: EPA ECHO, US Drought Monitor, NOAA NWPS, US Census Bureau</p>
+            <p>
+              Data: EPA ECHO (SDWA), US Drought Monitor, NOAA NWPS, USGS NWIS, US Census Bureau
+              Geocoder, Zippopotam.us
+            </p>
             <p>Current score: Quality (45%) + Drought (30%) + Flood (25%)</p>
           </div>
 
@@ -287,21 +304,23 @@ function ComponentScore({
   detail,
 }: {
   label: string;
-  score: number;
+  score: number | null;
   detail: string;
 }) {
   const color =
-    score >= 80
-      ? "text-green-400"
-      : score >= 60
-        ? "text-yellow-400"
-        : score >= 40
-          ? "text-orange-400"
-          : "text-red-400";
+    score === null
+      ? "text-zinc-400"
+      : score >= 80
+        ? "text-green-400"
+        : score >= 60
+          ? "text-yellow-400"
+          : score >= 40
+            ? "text-orange-400"
+            : "text-red-400";
 
   return (
     <div className="impact-stat-card text-center">
-      <div className={`text-2xl font-bold ${color}`}>{score}</div>
+      <div className={`text-2xl font-bold ${color}`}>{score === null ? "—" : score}</div>
       <div className="mt-1 text-xs text-zinc-400">{label}</div>
       <div className="mt-0.5 text-xs text-zinc-500">{detail}</div>
     </div>
@@ -319,36 +338,63 @@ function Detail({ label, value }: { label: string; value: string }) {
 
 function NewsletterInline({ zip }: { zip: string }) {
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "submitted" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    await fetch("/api/waitlist", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, type: "newsletter", zip }),
-    });
-    setSubmitted(true);
+    setStatus("submitting");
+    setErrorMessage(null);
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, type: "newsletter", zip }),
+      });
+      if (!res.ok) {
+        let message = "Could not sign up right now. Please try again.";
+        try {
+          const data = (await res.json()) as { error?: string };
+          if (data?.error) message = data.error;
+        } catch {
+          // ignore non-JSON error bodies
+        }
+        setErrorMessage(message);
+        setStatus("error");
+        return;
+      }
+      setStatus("submitted");
+    } catch {
+      setErrorMessage("Network error. Please try again.");
+      setStatus("error");
+    }
   }
 
-  if (submitted) {
+  if (status === "submitted") {
     return <p className="text-sm text-water">Signed up. We&apos;ll keep you posted.</p>;
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto flex max-w-sm gap-2">
-      <input
-        type="email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="your@email.com"
-        required
-        className="impact-input flex-1 text-sm placeholder:text-zinc-500"
-      />
-      <button type="submit" className="impact-button px-4 py-2 text-sm">
-        Subscribe
-      </button>
-    </form>
+    <div className="mx-auto max-w-sm space-y-2">
+      <form onSubmit={handleSubmit} className="flex gap-2">
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="your@email.com"
+          required
+          className="impact-input flex-1 text-sm placeholder:text-zinc-500"
+        />
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="impact-button px-4 py-2 text-sm"
+        >
+          {status === "submitting" ? "Saving..." : "Subscribe"}
+        </button>
+      </form>
+      {errorMessage ? <p className="text-xs text-red-400">{errorMessage}</p> : null}
+    </div>
   );
 }
 

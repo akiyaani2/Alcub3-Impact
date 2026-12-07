@@ -1,0 +1,32 @@
+{
+  "region_id": "lake-mead",
+  "name": "Lake Mead (reservoir, Nevada / Arizona)",
+  "stac_api": "https://earth-search.aws.element84.com/v1",
+  "collection": "sentinel-2-l2a",
+  "crs": "EPSG:32611",
+  "window_utm": [689700, 3984900, 775000, 4050400],
+  "window_note": "UTM zone 11N rectangle, roughly 114.89 W to 113.93 W and 35.97 N to 36.58 N. West edge excludes Lake Las Vegas; south edge is about 3 km below Hoover Dam; east edge is just east of Pearce Ferry, so the Colorado River upstream of there is cut off.",
+  "ndwi_threshold": 0.0,
+  "min_body_km2": 1.0,
+  "max_nodata_fraction": 0.001,
+  "dates": [
+    {
+      "date": "2025-11-07",
+      "items": [
+        "S2A_11SQA_20251107_1_L2A",
+        "S2A_11SPA_20251107_0_L2A",
+        "S2A_11SQV_20251107_1_L2A",
+        "S2A_11SPV_20251107_0_L2A"
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "items": [
+        "S2A_11SQA_20261112_2_L2A",
+        "S2A_11SPA_20261112_0_L2A",
+        "S2A_11SQV_20261112_2_L2A",
+        "S2A_11SPV_20261112_0_L2A"
+      ]
+    }
+  ]
+}
