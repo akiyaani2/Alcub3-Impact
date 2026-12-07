@@ -1,13 +1,14 @@
 "use client";
 
 interface ScoreRingProps {
-  score: number;
+  score: number | null;
   grade: string;
   label: string;
   size?: number;
 }
 
-function getColor(score: number): string {
+function getColor(score: number | null): string {
+  if (score === null) return "#71717a"; // zinc-500 unavailable
   if (score >= 80) return "#22c55e"; // green
   if (score >= 60) return "#eab308"; // yellow
   if (score >= 40) return "#f97316"; // orange
@@ -18,7 +19,8 @@ export function ScoreRing({ score, grade, label, size = 160 }: ScoreRingProps) {
   const strokeWidth = 8;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (score / 100) * circumference;
+  const offset =
+    score === null ? circumference : circumference - (score / 100) * circumference;
   const color = getColor(score);
 
   return (
@@ -48,9 +50,9 @@ export function ScoreRing({ score, grade, label, size = 160 }: ScoreRingProps) {
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-4xl font-bold" style={{ color }}>
-            {score}
+            {score === null ? "—" : score}
           </span>
-          <span className="text-lg font-semibold text-zinc-300">{grade}</span>
+          <span className="text-sm font-semibold text-zinc-300">{grade}</span>
         </div>
       </div>
       <span className="text-sm text-zinc-400">{label}</span>
