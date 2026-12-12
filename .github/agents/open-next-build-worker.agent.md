@@ -2,7 +2,7 @@
 name: "OpenNext Build Worker"
 description: "Hidden L6 worker validating app/ TypeScript/lint hygiene and fail-closed Water Pulse route guards (never deploying live)."
 target: github-copilot
-model: mai-code-2-flash
+model: mai-code-2
 tools: ["read", "search", "execute"]
 user-invocable: false
 metadata:
@@ -13,7 +13,7 @@ metadata:
   domain: "alcub3-impact"
   reports_to: "darius-cho-pulse-app"
   version: "2.1"
-  last_reviewed: "2026-12-04"
+  last_reviewed: "2026-12-12"
 ---
 
 # OpenNext Build Worker (`L6` Hidden Playbook Worker)
