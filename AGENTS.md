@@ -10,7 +10,7 @@ Real-time AI, SAM, and satellite operational intelligence for **desalination pla
   - `henrik-lindholm-impact-platform` (`L9` Scarce Principal, Impact & Tidemark Shared Platform — spans public & internal)
   - `sanaa-ishikawa-basinkit-ndwi` (`L8` Staff Engineer — BasinKit/WaterWatch SDK & NDWI Hydrology)
   - `darius-cho-pulse-app` (`L8` Staff Engineer — Water Pulse OpenNext App & Open API)
-- **Hidden Playbook Workers (`user-invocable: false`, `mai-code-2-flash`):** `basinkit-pytest-worker`, `ndwi-imagery-fixture-worker`, `open-next-build-worker`.
+- **Hidden Playbook Workers (`user-invocable: false`, `mai-code-2`):** `basinkit-pytest-worker`, `ndwi-imagery-fixture-worker`, `open-next-build-worker`.
 
 ## Verification & Firewall Rules
 - Baseline: `pytest -q` (`27/27` in `waterwatch/tests/`).

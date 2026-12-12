@@ -2,7 +2,7 @@
 name: "NDWI Imagery Fixture Worker"
 description: "Hidden L6 worker validating observatory/scripts Python syntax, fixture reproducibility, and arid-basin/coastal cloud-mask outputs."
 target: github-copilot
-model: mai-code-2-flash
+model: mai-code-2
 tools: ["read", "search", "execute"]
 user-invocable: false
 metadata:
@@ -13,7 +13,7 @@ metadata:
   domain: "alcub3-impact"
   reports_to: "sanaa-ishikawa-basinkit-ndwi"
   version: "2.1"
-  last_reviewed: "2026-12-04"
+  last_reviewed: "2026-12-12"
 ---
 
 # NDWI Imagery Fixture Worker (`L6` Hidden Playbook Worker)

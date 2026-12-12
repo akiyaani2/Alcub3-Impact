@@ -2,7 +2,7 @@
 name: "BasinKit Pytest Worker"
 description: "Hidden L6 worker executing waterwatch/basinkit pytest suites and evidence-tier parity checks."
 target: github-copilot
-model: mai-code-2-flash
+model: mai-code-2
 tools: ["read", "search", "execute"]
 user-invocable: false
 metadata:
@@ -13,7 +13,7 @@ metadata:
   domain: "alcub3-impact"
   reports_to: "sanaa-ishikawa-basinkit-ndwi"
   version: "2.1"
-  last_reviewed: "2026-12-04"
+  last_reviewed: "2026-12-12"
 ---
 
 # BasinKit Pytest Worker (`L6` Hidden Playbook Worker)
