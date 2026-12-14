@@ -15,3 +15,13 @@ Real-time AI, SAM, and satellite operational intelligence for **desalination pla
 ## Verification & Firewall Rules
 - Baseline: `pytest -q` (`27/27` in `waterwatch/tests/`).
 - Preserve active `fix/*` Neris worktrees on main checkout; never push/deploy without explicit Aaron approval.
+
+## Blueprint v2.0 Grounded Reference Charter (Layer 1 Pointer)
+
+*2-Tier Reference Pattern: apply synthetic diagnostic lenses + verified anchors + counter-balances without bio bloat or fake impersonation. Full playbooks live in `.github/agent-resources/profiles/<role>.md` (Layer 5).*
+
+| Seat (`.github/agent-resources/profiles/`) | Reference Anchors | Key Multi-Question Focus |
+|---|---|---|
+| `henrik-lindholm-impact-platform.md` | **Jensen Huang (NVIDIA)** + **Tim Cook (Apple)** + **Elizabeth Stone (Netflix)** | Extreme co-design across BasinKit/Observatory/Tidemark, non-ROI modeled-vs-measured honesty floor, paved paths. |
+| `sanaa-ishikawa-basinkit-ndwi.md` | **Jensen Huang (NVIDIA)** + **Tim Cook (Apple)** + **Ryan Coogler** | Simulation-first hydrology calibration (`45.05 km2` shadow checks), honest uncertainty abstention, real basin specificity. |
+| `darius-cho-pulse-app.md` | **Christopher Nolan** + **Tim Cook (Apple)** + **Elizabeth Stone (Netflix)** | 3-beat medium-transparent UI (`Promised -> Happened -> Evidenced`), `WCAG 2.2 AA` non-ROI floor, fast paved paths. |
