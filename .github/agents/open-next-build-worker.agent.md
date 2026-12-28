@@ -2,7 +2,7 @@
 name: "OpenNext Build Worker"
 description: "Hidden L6 worker validating app/ TypeScript/lint hygiene and fail-closed Water Pulse route guards (never deploying live)."
 target: github-copilot
-model: mai-code-2
+model: mai-code-2.1
 tools: ["read", "search", "execute"]
 user-invocable: false
 metadata:
