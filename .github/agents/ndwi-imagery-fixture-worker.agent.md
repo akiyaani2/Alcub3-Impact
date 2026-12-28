@@ -2,7 +2,7 @@
 name: "NDWI Imagery Fixture Worker"
 description: "Hidden L6 worker validating observatory/scripts Python syntax, fixture reproducibility, and arid-basin/coastal cloud-mask outputs."
 target: github-copilot
-model: mai-code-2
+model: mai-code-2.1
 tools: ["read", "search", "execute"]
 user-invocable: false
 metadata:
